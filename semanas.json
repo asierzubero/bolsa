@@ -1,0 +1,1505 @@
+{
+"semanas": [
+{
+"id": "2026-12-11",
+"fecha": "11 dic 2026",
+"senales": [
+{
+"region": "EE. UU.",
+"indice": "S&P 500 y Nasdaq 100",
+"ticker": "MAR",
+"empresa": "Marriott International",
+"sector": "Consumo cíclico",
+"bolsa": "Nasdaq",
+"divisa": "USD",
+"senal": "Nueva",
+"cierre": 417.82,
+"dist_max": 1.28,
+"riesgo_stop": 7.93,
+"stop": 380.82,
+"cpm5": 1.66,
+"cpm20": 1.23,
+"rsc": 1.9,
+"rsc_sector": 0.15
+},
+{
+"region": "EE. UU.",
+"indice": "S&P 500",
+"ticker": "V",
+"empresa": "Visa",
+"sector": "Financiero",
+"bolsa": "NYSE",
+"divisa": "USD",
+"senal": "Nueva",
+"cierre": 429.4,
+"dist_max": 0.37,
+"riesgo_stop": 8.69,
+"stop": 388.15,
+"cpm5": 1.15,
+"cpm20": 2.2,
+"rsc": 2.52,
+"rsc_sector": 0.29
+},
+{
+"region": "EE. UU.",
+"indice": "S&P 500",
+"ticker": "WELL",
+"empresa": "Welltower",
+"sector": "Inmobiliario",
+"bolsa": "NYSE",
+"divisa": "USD",
+"senal": "Continuación",
+"cierre": 251.32,
+"dist_max": 1.11,
+"riesgo_stop": 5.16,
+"stop": 235.98,
+"cpm5": 1.2,
+"cpm20": 0.49,
+"rsc": 1.76,
+"rsc_sector": 0.33
+},
+{
+"region": "Europa",
+"indice": "SMI",
+"ticker": "NESN",
+"empresa": "Nestlé",
+"sector": "Alimentación y bebidas",
+"bolsa": "Zúrich",
+"divisa": "CHF",
+"senal": "Continuación",
+"cierre": 87.31,
+"dist_max": 1.18,
+"riesgo_stop": 5.5,
+"stop": 81.68,
+"cpm5": 10.58,
+"cpm20": 5.45,
+"rsc": 1.17,
+"rsc_sector": 1.36
+},
+{
+"region": "Europa",
+"indice": "SMI",
+"ticker": "ZURN",
+"empresa": "Zurich Insurance",
+"sector": "Seguros",
+"bolsa": "Zúrich",
+"divisa": "CHF",
+"senal": "Continuación",
+"cierre": 652.4,
+"dist_max": 1.32,
+"riesgo_stop": 5.64,
+"stop": 609.42,
+"cpm5": 8.99,
+"cpm20": 3.9,
+"rsc": 1.43,
+"rsc_sector": 1.15
+},
+{
+"region": "Europa",
+"indice": "Euro Stoxx 50",
+"ticker": "CS",
+"empresa": "AXA",
+"sector": "Seguros",
+"bolsa": "París",
+"divisa": "EUR",
+"senal": "Continuación",
+"cierre": 46.34,
+"dist_max": 1.64,
+"riesgo_stop": 4.48,
+"stop": 43.82,
+"cpm5": 2.53,
+"cpm20": 1.25,
+"rsc": 1.33,
+"rsc_sector": 1.15
+},
+{
+"region": "Europa",
+"indice": "SMI",
+"ticker": "NOVN",
+"empresa": "Novartis",
+"sector": "Salud",
+"bolsa": "Zúrich",
+"divisa": "CHF",
+"senal": "Continuación",
+"cierre": 131.54,
+"dist_max": 1.92,
+"riesgo_stop": 4.05,
+"stop": 124.96,
+"cpm5": 2.39,
+"cpm20": 6.87,
+"rsc": 1.08,
+"rsc_sector": 1.4
+},
+{
+"region": "Europa",
+"indice": "Euro Stoxx 50",
+"ticker": "ITX",
+"empresa": "Inditex",
+"sector": "Distribución",
+"bolsa": "Madrid",
+"divisa": "EUR",
+"senal": "Continuación",
+"cierre": 58.64,
+"dist_max": 1.74,
+"riesgo_stop": 3.3,
+"stop": 56.14,
+"cpm5": 1.31,
+"cpm20": -0.83,
+"rsc": 0.9,
+"rsc_sector": 0.98
+}
+],
+"vigilancia": [
+{
+"region": "EE. UU.",
+"ticker": "MA",
+"empresa": "Mastercard",
+"sector": "Financiero",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 1.02,
+"riesgo_stop": 8.62,
+"cpm5": -2.66,
+"rsc": 2.27
+},
+{
+"region": "EE. UU.",
+"ticker": "ABBV",
+"empresa": "AbbVie",
+"sector": "Salud",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 1.46,
+"riesgo_stop": 5.89,
+"cpm5": -7.11,
+"rsc": 2.31
+},
+{
+"region": "EE. UU.",
+"ticker": "CME",
+"empresa": "CME Group",
+"sector": "Financiero",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 1.53,
+"riesgo_stop": 8.32,
+"cpm5": -5.78,
+"rsc": 1.39
+},
+{
+"region": "EE. UU.",
+"ticker": "YUM",
+"empresa": "Yum Brands",
+"sector": "Consumo cíclico",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 0.0,
+"riesgo_stop": 8.78,
+"cpm5": -5.1,
+"rsc": 1.15
+},
+{
+"region": "EE. UU.",
+"ticker": "DGX",
+"empresa": "Quest Diagnostics",
+"sector": "Salud",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 2.24,
+"riesgo_stop": 7.79,
+"cpm5": 7.33,
+"rsc": 2.64
+},
+{
+"region": "EE. UU.",
+"ticker": "CHD",
+"empresa": "Church & Dwight",
+"sector": "Consumo básico",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 2.4,
+"riesgo_stop": 6.84,
+"cpm5": 8.35,
+"rsc": 1.61
+},
+{
+"region": "EE. UU.",
+"ticker": "EXR",
+"empresa": "Extra Space Storage",
+"sector": "Inmobiliario",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 2.63,
+"riesgo_stop": 5.96,
+"cpm5": 2.04,
+"rsc": 1.22
+},
+{
+"region": "EE. UU.",
+"ticker": "CCEP",
+"empresa": "Coca-Cola Europacific (Nasdaq 100)",
+"sector": "Consumo básico",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 3.16,
+"riesgo_stop": 6.04,
+"cpm5": 3.11,
+"rsc": 1.82
+},
+{
+"region": "EE. UU.",
+"ticker": "CTAS",
+"empresa": "Cintas",
+"sector": "Industrial",
+"falta": "Acercarse al máximo · sector débil",
+"dist_max": 2.46,
+"riesgo_stop": 5.91,
+"cpm5": 5.35,
+"rsc": 1.77
+},
+{
+"region": "EE. UU.",
+"ticker": "EXPD",
+"empresa": "Expeditors International",
+"sector": "Industrial",
+"falta": "Acercarse al máximo · sector débil",
+"dist_max": 2.86,
+"riesgo_stop": 5.37,
+"cpm5": 8.85,
+"rsc": 2.19
+},
+{
+"region": "EE. UU.",
+"ticker": "MMM",
+"empresa": "3M",
+"sector": "Industrial",
+"falta": "Acercarse al máximo · sector débil",
+"dist_max": 2.94,
+"riesgo_stop": 6.22,
+"cpm5": 3.08,
+"rsc": 1.65
+},
+{
+"region": "EE. UU.",
+"ticker": "LH",
+"empresa": "Labcorp",
+"sector": "Salud",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 1.03,
+"riesgo_stop": 11.22,
+"cpm5": 8.12,
+"rsc": 3.18
+},
+{
+"region": "EE. UU.",
+"ticker": "ABNB",
+"empresa": "Airbnb",
+"sector": "Consumo cíclico",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.2,
+"riesgo_stop": 9.36,
+"cpm5": 5.06,
+"rsc": 2.98
+},
+{
+"region": "EE. UU.",
+"ticker": "LYV",
+"empresa": "Live Nation",
+"sector": "Comunicaciones",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.0,
+"riesgo_stop": 9.21,
+"cpm5": 9.54,
+"rsc": 2.09
+},
+{
+"region": "EE. UU.",
+"ticker": "REGN",
+"empresa": "Regeneron",
+"sector": "Salud",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.0,
+"riesgo_stop": 18.92,
+"cpm5": 10.53,
+"rsc": 3.85
+},
+{
+"region": "EE. UU.",
+"ticker": "DIS",
+"empresa": "Walt Disney",
+"sector": "Comunicaciones",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.0,
+"riesgo_stop": 14.95,
+"cpm5": 14.58,
+"rsc": 2.63
+},
+{
+"region": "Europa",
+"ticker": "AENA",
+"empresa": "Aena",
+"sector": "Bienes y serv. industriales",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 0.56,
+"riesgo_stop": 5.92,
+"cpm5": -8.62,
+"rsc": 1.27
+},
+{
+"region": "Europa",
+"ticker": "SIKA",
+"empresa": "Sika",
+"sector": "Construcción y materiales",
+"falta": "Entrada de dinero (CPM5 < 0)",
+"dist_max": 1.9,
+"riesgo_stop": 4.49,
+"cpm5": -5.51,
+"rsc": 1.99
+},
+{
+"region": "Europa",
+"ticker": "MUV2",
+"empresa": "Munich Re",
+"sector": "Seguros",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 2.32,
+"riesgo_stop": 6.34,
+"cpm5": 2.95,
+"rsc": 1.26
+},
+{
+"region": "Europa",
+"ticker": "IBE",
+"empresa": "Iberdrola",
+"sector": "Utilities",
+"falta": "Acercarse al máximo (< 2 %)",
+"dist_max": 3.48,
+"riesgo_stop": 5.7,
+"cpm5": 0.64,
+"rsc": 1.57
+},
+{
+"region": "Europa",
+"ticker": "OR",
+"empresa": "L'Oréal",
+"sector": "Consumo personal y hogar",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.57,
+"riesgo_stop": 10.47,
+"cpm5": 4.77,
+"rsc": 2.21
+},
+{
+"region": "Europa",
+"ticker": "HEIA",
+"empresa": "Heineken",
+"sector": "Alimentación y bebidas",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 1.6,
+"riesgo_stop": 9.61,
+"cpm5": 3.99,
+"rsc": 2.09
+},
+{
+"region": "Europa",
+"ticker": "DGE",
+"empresa": "Diageo",
+"sector": "Alimentación y bebidas",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 1.66,
+"riesgo_stop": 11.29,
+"cpm5": 8.94,
+"rsc": 2.41
+},
+{
+"region": "Europa",
+"ticker": "LSEG",
+"empresa": "London Stock Exchange",
+"sector": "Servicios financieros",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 1.15,
+"riesgo_stop": 11.8,
+"cpm5": 2.19,
+"rsc": 2.01
+},
+{
+"region": "Europa",
+"ticker": "LONN",
+"empresa": "Lonza",
+"sector": "Salud",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.0,
+"riesgo_stop": 11.92,
+"cpm5": 7.42,
+"rsc": 2.87
+},
+{
+"region": "Europa",
+"ticker": "HO",
+"empresa": "Thales",
+"sector": "Bienes y serv. industriales",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 0.0,
+"riesgo_stop": 13.11,
+"cpm5": 13.22,
+"rsc": 1.62
+},
+{
+"region": "Europa",
+"ticker": "SAN",
+"empresa": "Sanofi",
+"sector": "Salud",
+"falta": "Retroceso (riesgo stop > 9 %)",
+"dist_max": 1.32,
+"riesgo_stop": 17.61,
+"cpm5": 9.91,
+"rsc": 2.73
+},
+{
+"region": "Europa",
+"ticker": "RACE",
+"empresa": "Ferrari",
+"sector": "Automóviles",
+"falta": "Sector débil",
+"dist_max": 0.0,
+"riesgo_stop": 6.13,
+"cpm5": 0.95,
+"rsc": 1.99
+}
+],
+"sectores": [
+{
+"region": "EE. UU.",
+"sector": "Salud",
+"etf": "XLV",
+"rsc": 1.4,
+"rsc_prev": 1.44
+},
+{
+"region": "EE. UU.",
+"sector": "Consumo básico",
+"etf": "XLP",
+"rsc": 0.77,
+"rsc_prev": 0.84
+},
+{
+"region": "EE. UU.",
+"sector": "Energía",
+"etf": "XLE",
+"rsc": 0.41,
+"rsc_prev": 0.83
+},
+{
+"region": "EE. UU.",
+"sector": "Inmobiliario",
+"etf": "XLRE",
+"rsc": 0.33,
+"rsc_prev": 0.19
+},
+{
+"region": "EE. UU.",
+"sector": "Financiero",
+"etf": "XLF",
+"rsc": 0.29,
+"rsc_prev": 0.35
+},
+{
+"region": "EE. UU.",
+"sector": "Consumo cíclico",
+"etf": "XLY",
+"rsc": 0.15,
+"rsc_prev": 0.22
+},
+{
+"region": "EE. UU.",
+"sector": "Comunicaciones",
+"etf": "XLC",
+"rsc": 0.11,
+"rsc_prev": -0.48
+},
+{
+"region": "EE. UU.",
+"sector": "Materiales básicos",
+"etf": "XLB",
+"rsc": 0.07,
+"rsc_prev": 0.3
+},
+{
+"region": "EE. UU.",
+"sector": "Industrial",
+"etf": "XLI",
+"rsc": -0.2,
+"rsc_prev": -0.09
+},
+{
+"region": "EE. UU.",
+"sector": "Servicios públicos",
+"etf": "XLU",
+"rsc": -0.31,
+"rsc_prev": -0.04
+},
+{
+"region": "EE. UU.",
+"sector": "Tecnología",
+"etf": "XLK",
+"rsc": -0.32,
+"rsc_prev": -0.33
+},
+{
+"region": "Europa",
+"sector": "Viajes y ocio",
+"etf": "EXV9",
+"rsc": 1.74,
+"rsc_prev": 0.99
+},
+{
+"region": "Europa",
+"sector": "Salud",
+"etf": "EXV4",
+"rsc": 1.4,
+"rsc_prev": 1.33
+},
+{
+"region": "Europa",
+"sector": "Alimentación y bebidas",
+"etf": "EXH3",
+"rsc": 1.36,
+"rsc_prev": 1.15
+},
+{
+"region": "Europa",
+"sector": "Química",
+"etf": "EXV7",
+"rsc": 1.3,
+"rsc_prev": 1.32
+},
+{
+"region": "Europa",
+"sector": "Medios",
+"etf": "EXH6",
+"rsc": 1.25,
+"rsc_prev": 0.82
+},
+{
+"region": "Europa",
+"sector": "Seguros",
+"etf": "EXH5",
+"rsc": 1.15,
+"rsc_prev": 1.05
+},
+{
+"region": "Europa",
+"sector": "Distribución",
+"etf": "EXH8",
+"rsc": 0.98,
+"rsc_prev": 0.73
+},
+{
+"region": "Europa",
+"sector": "Utilities",
+"etf": "EXH9",
+"rsc": 0.84,
+"rsc_prev": 0.75
+},
+{
+"region": "Europa",
+"sector": "Petróleo y gas",
+"etf": "EXH1",
+"rsc": 0.54,
+"rsc_prev": 0.82
+},
+{
+"region": "Europa",
+"sector": "Servicios financieros",
+"etf": "EXH2",
+"rsc": 0.46,
+"rsc_prev": 0.42
+},
+{
+"region": "Europa",
+"sector": "Consumo personal y hogar",
+"etf": "EXH7",
+"rsc": 0.36,
+"rsc_prev": 0.25
+},
+{
+"region": "Europa",
+"sector": "Construcción y materiales",
+"etf": "EXV8",
+"rsc": 0.32,
+"rsc_prev": 0.09
+},
+{
+"region": "Europa",
+"sector": "Bienes y serv. industriales",
+"etf": "EXH4",
+"rsc": 0.3,
+"rsc_prev": 0.07
+},
+{
+"region": "Europa",
+"sector": "Inmobiliario",
+"etf": "EXI5",
+"rsc": 0.27,
+"rsc_prev": -0.07
+},
+{
+"region": "Europa",
+"sector": "Tecnología",
+"etf": "EXV3",
+"rsc": 0.14,
+"rsc_prev": 0.06
+},
+{
+"region": "Europa",
+"sector": "Bancos",
+"etf": "EXV1",
+"rsc": 0.02,
+"rsc_prev": -0.04
+},
+{
+"region": "Europa",
+"sector": "Telecomunicaciones",
+"etf": "EXV2",
+"rsc": -0.02,
+"rsc_prev": -0.38
+},
+{
+"region": "Europa",
+"sector": "Recursos básicos",
+"etf": "EXV6",
+"rsc": -0.72,
+"rsc_prev": -0.76
+},
+{
+"region": "Europa",
+"sector": "Automóviles",
+"etf": "EXV5",
+"rsc": -0.77,
+"rsc_prev": -1.09
+}
+],
+"contexto": [
+{
+"universo": "S&P 500",
+"valores": 498.0,
+"cerca_max": 22.0,
+"sobre_mm30": 206.0,
+"pct_sobre_mm30": 41.4,
+"rsc_pos": 287.0
+},
+{
+"universo": "Nasdaq 100",
+"valores": 97.0,
+"cerca_max": 4.0,
+"sobre_mm30": 40.0,
+"pct_sobre_mm30": 41.2,
+"rsc_pos": 50.0
+},
+{
+"universo": "Europa",
+"valores": 101.0,
+"cerca_max": 17.0,
+"sobre_mm30": 55.0,
+"pct_sobre_mm30": 54.5,
+"rsc_pos": 67.0
+}
+],
+"coppock_indices": [
+{
+"region": "EE. UU.",
+"indice": "S&P 500",
+"coppock_oct": 27.25,
+"coppock_nov": 23.11,
+"coppock_dic": 17.25,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "ene 2023",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "EE. UU.",
+"indice": "Nasdaq 100",
+"coppock_oct": 38.61,
+"coppock_nov": 30.97,
+"coppock_dic": 22.35,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "ene 2023",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "EE. UU.",
+"indice": "Dow Jones",
+"coppock_oct": 21.69,
+"coppock_nov": 18.88,
+"coppock_dic": 13.48,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Media",
+"comentario": "Positiva pero bajando: vigilar en los próximos meses."
+},
+{
+"region": "EE. UU.",
+"indice": "Nasdaq Composite",
+"coppock_oct": 33.77,
+"coppock_nov": 26.73,
+"coppock_dic": 18.89,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "ene 2023",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "EE. UU.",
+"indice": "Russell 2000",
+"coppock_oct": 37.2,
+"coppock_nov": 30.91,
+"coppock_dic": 22.47,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "ago 2025",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "Europa",
+"indice": "Euro Stoxx 50",
+"coppock_oct": 21.44,
+"coppock_nov": 19.04,
+"coppock_dic": 15.0,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Media",
+"comentario": "Positiva pero bajando: vigilar en los próximos meses."
+},
+{
+"region": "Europa",
+"indice": "STOXX Europe 600",
+"coppock_oct": 22.31,
+"coppock_nov": 20.82,
+"coppock_dic": 17.76,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "Europa",
+"indice": "DAX",
+"coppock_oct": 11.74,
+"coppock_nov": 11.08,
+"coppock_dic": 9.52,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Media",
+"comentario": "Positiva pero bajando: vigilar en los próximos meses."
+},
+{
+"region": "Europa",
+"indice": "CAC 40",
+"coppock_oct": 5.54,
+"coppock_nov": 4.29,
+"coppock_dic": 2.21,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "ene 2025",
+"senal_mes": "Mantener (baja)",
+"alerta": "Alta",
+"comentario": "Muy cerca de cruzar bajo 0: posible venta al cierre de diciembre o enero."
+},
+{
+"region": "Europa",
+"indice": "IBEX 35",
+"coppock_oct": 40.95,
+"coppock_nov": 36.99,
+"coppock_dic": 30.24,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "Europa",
+"indice": "FTSE MIB",
+"coppock_oct": 34.1,
+"coppock_nov": 30.01,
+"coppock_dic": 24.52,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "Europa",
+"indice": "FTSE 100",
+"coppock_oct": 21.91,
+"coppock_nov": 19.62,
+"coppock_dic": 16.5,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "sep 2020",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+},
+{
+"region": "Europa",
+"indice": "SMI",
+"coppock_oct": 23.39,
+"coppock_nov": 24.23,
+"coppock_dic": 22.79,
+"sube_nov": "sí",
+"estado": "Compra vigente",
+"desde": "dic 2023",
+"senal_mes": "Compra (sube)",
+"alerta": "Baja",
+"comentario": "Positiva y subiendo en noviembre: el libro permite comprar o ampliar."
+},
+{
+"region": "Europa",
+"indice": "AEX",
+"coppock_oct": 28.04,
+"coppock_nov": 27.54,
+"coppock_dic": 25.49,
+"sube_nov": "no",
+"estado": "Compra vigente",
+"desde": "nov 2022",
+"senal_mes": "Mantener (baja)",
+"alerta": "Baja",
+"comentario": "Positiva con margen, aunque bajando desde octubre."
+}
+],
+"macd_resumen": [
+{
+"ticker": "IUSQ",
+"nombre": "iShares MSCI ACWI UCITS (Xetra)",
+"divisa": "EUR",
+"semana": "2026-12-11",
+"cierre": 105.68,
+"actual": 103.9,
+"mm30": 107.13,
+"mm30_sube": "no",
+"vs_mm30": -1.36,
+"macd": 1.089,
+"macd_prev": 1.298,
+"dist_mm30": 3.43,
+"estado": "Comprado desde el 30/06/2025 (83,39)",
+"veredicto": "Vigilar",
+"motivo": "MACD positivo (+1,09) pero cayendo desde julio, y el cierre ya está bajo la MM30. Dará venta si el MACD pasa a negativo con el precio bajo la MM30 y a menos de un 2 % de ella."
+},
+{
+"ticker": "ACWI",
+"nombre": "iShares MSCI ACWI (Nasdaq)",
+"divisa": "USD",
+"semana": "2026-12-11",
+"cierre": 146.69,
+"actual": 142.51,
+"mm30": 155.64,
+"mm30_sube": "no",
+"vs_mm30": -5.75,
+"macd": -1.135,
+"macd_prev": -0.605,
+"dist_mm30": 6.28,
+"estado": "Comprado desde el 17/01/2023 (89,67)",
+"veredicto": "Vigilar",
+"motivo": "MACD negativo desde el 17/11 y cierre un 5,8 % bajo la MM30: se cumplen dos de las tres condiciones de venta. Venderá si rebota hasta menos de un 2 % de la MM30 sin superarla."
+}
+],
+"macd_serie": [
+{
+"ticker": "IUSQ",
+"semana": "2026-06-19",
+"cierre": 105.96,
+"mm30": 98.46,
+"macd": 3.471
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-06-26",
+"cierre": 104.68,
+"mm30": 98.99,
+"macd": 3.48
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-07-03",
+"cierre": 106.26,
+"mm30": 99.6,
+"macd": 3.574
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-07-10",
+"cierre": 106.44,
+"mm30": 100.19,
+"macd": 3.621
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-07-17",
+"cierre": 104.82,
+"mm30": 100.64,
+"macd": 3.487
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-07-24",
+"cierre": 105.22,
+"mm30": 101.09,
+"macd": 3.375
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-07-31",
+"cierre": 104.44,
+"mm30": 101.46,
+"macd": 3.186
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-08-07",
+"cierre": 107.88,
+"mm30": 102.04,
+"macd": 3.276
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-08-14",
+"cierre": 108.24,
+"mm30": 102.6,
+"macd": 3.338
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-08-21",
+"cierre": 106.48,
+"mm30": 103.03,
+"macd": 3.208
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-08-28",
+"cierre": 107.96,
+"mm30": 103.53,
+"macd": 3.188
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-09-04",
+"cierre": 107.52,
+"mm30": 103.97,
+"macd": 3.101
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-09-11",
+"cierre": 106.92,
+"mm30": 104.34,
+"macd": 2.949
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-09-18",
+"cierre": 107.1,
+"mm30": 104.7,
+"macd": 2.811
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-09-25",
+"cierre": 108.72,
+"mm30": 105.14,
+"macd": 2.8
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-10-02",
+"cierre": 109.58,
+"mm30": 105.6,
+"macd": 2.828
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-10-09",
+"cierre": 110.7,
+"mm30": 106.11,
+"macd": 2.907
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-10-16",
+"cierre": 109.2,
+"mm30": 106.48,
+"macd": 2.817
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-10-23",
+"cierre": 108.5,
+"mm30": 106.77,
+"macd": 2.657
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-10-30",
+"cierre": 108.26,
+"mm30": 107.01,
+"macd": 2.483
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-11-06",
+"cierre": 106.28,
+"mm30": 107.08,
+"macd": 2.161
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-11-13",
+"cierre": 108.86,
+"mm30": 107.29,
+"macd": 2.089
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-11-20",
+"cierre": 102.04,
+"mm30": 107.05,
+"macd": 1.465
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-11-27",
+"cierre": 106.08,
+"mm30": 107.05,
+"macd": 1.282
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-12-04",
+"cierre": 108.26,
+"mm30": 107.18,
+"macd": 1.298
+},
+{
+"ticker": "IUSQ",
+"semana": "2026-12-11",
+"cierre": 105.68,
+"mm30": 107.13,
+"macd": 1.089
+},
+{
+"ticker": "ACWI",
+"semana": "2026-06-19",
+"cierre": 157.74,
+"mm30": 149.23,
+"macd": 4.615
+},
+{
+"ticker": "ACWI",
+"semana": "2026-06-26",
+"cierre": 154.28,
+"mm30": 149.71,
+"macd": 4.383
+},
+{
+"ticker": "ACWI",
+"semana": "2026-07-03",
+"cierre": 156.15,
+"mm30": 150.3,
+"macd": 4.3
+},
+{
+"ticker": "ACWI",
+"semana": "2026-07-10",
+"cierre": 157.68,
+"mm30": 150.94,
+"macd": 4.308
+},
+{
+"ticker": "ACWI",
+"semana": "2026-07-17",
+"cierre": 155.0,
+"mm30": 151.39,
+"macd": 4.051
+},
+{
+"ticker": "ACWI",
+"semana": "2026-07-24",
+"cierre": 154.3,
+"mm30": 151.75,
+"macd": 3.748
+},
+{
+"ticker": "ACWI",
+"semana": "2026-07-31",
+"cierre": 156.43,
+"mm30": 152.23,
+"macd": 3.638
+},
+{
+"ticker": "ACWI",
+"semana": "2026-08-07",
+"cierre": 161.44,
+"mm30": 153.01,
+"macd": 3.91
+},
+{
+"ticker": "ACWI",
+"semana": "2026-08-14",
+"cierre": 162.29,
+"mm30": 153.8,
+"macd": 4.146
+},
+{
+"ticker": "ACWI",
+"semana": "2026-08-21",
+"cierre": 160.81,
+"mm30": 154.46,
+"macd": 4.166
+},
+{
+"ticker": "ACWI",
+"semana": "2026-08-28",
+"cierre": 161.09,
+"mm30": 155.1,
+"macd": 4.156
+},
+{
+"ticker": "ACWI",
+"semana": "2026-09-04",
+"cierre": 161.89,
+"mm30": 155.76,
+"macd": 4.165
+},
+{
+"ticker": "ACWI",
+"semana": "2026-09-11",
+"cierre": 160.25,
+"mm30": 156.28,
+"macd": 3.994
+},
+{
+"ticker": "ACWI",
+"semana": "2026-09-18",
+"cierre": 159.29,
+"mm30": 156.71,
+"macd": 3.737
+},
+{
+"ticker": "ACWI",
+"semana": "2026-09-25",
+"cierre": 161.05,
+"mm30": 157.23,
+"macd": 3.634
+},
+{
+"ticker": "ACWI",
+"semana": "2026-10-02",
+"cierre": 160.09,
+"mm30": 157.66,
+"macd": 3.435
+},
+{
+"ticker": "ACWI",
+"semana": "2026-10-09",
+"cierre": 160.9,
+"mm30": 158.1,
+"macd": 3.305
+},
+{
+"ticker": "ACWI",
+"semana": "2026-10-16",
+"cierre": 157.74,
+"mm30": 158.28,
+"macd": 2.914
+},
+{
+"ticker": "ACWI",
+"semana": "2026-10-23",
+"cierre": 156.8,
+"mm30": 158.37,
+"macd": 2.498
+},
+{
+"ticker": "ACWI",
+"semana": "2026-10-30",
+"cierre": 156.04,
+"mm30": 158.35,
+"macd": 2.084
+},
+{
+"ticker": "ACWI",
+"semana": "2026-11-06",
+"cierre": 152.37,
+"mm30": 158.07,
+"macd": 1.443
+},
+{
+"ticker": "ACWI",
+"semana": "2026-11-13",
+"cierre": 156.1,
+"mm30": 158.01,
+"macd": 1.222
+},
+{
+"ticker": "ACWI",
+"semana": "2026-11-20",
+"cierre": 142.59,
+"mm30": 157.06,
+"macd": -0.043
+},
+{
+"ticker": "ACWI",
+"semana": "2026-11-27",
+"cierre": 150.58,
+"mm30": 156.65,
+"macd": -0.396
+},
+{
+"ticker": "ACWI",
+"semana": "2026-12-04",
+"cierre": 151.38,
+"mm30": 156.29,
+"macd": -0.605
+},
+{
+"ticker": "ACWI",
+"semana": "2026-12-11",
+"cierre": 146.69,
+"mm30": 155.64,
+"macd": -1.135
+}
+],
+"meses_coppock": [
+"oct",
+"nov",
+"dic"
+],
+"cartera_acciones": [
+{
+"ticker": "NVDA",
+"empresa": "NVIDIA",
+"cantidad": 15.0,
+"apertura": 164.33,
+"actual": 121.1,
+"rentab": -26.31,
+"mm30": 192.08,
+"mm30_sube": "no",
+"vs_mm30": -50.61,
+"cpm20": -0.03,
+"rsc": -3.3,
+"rsc_sector": -0.32,
+"veredicto": "Vender",
+"motivo": "Falta técnica: RSC < −0,90 y riesgo stop > 30 %. Stop superado",
+"divergencia": "No",
+"divergencia_detalle": "Máximos crecientes (4 sep → 9 oct) con MACD también al alza (8,3 → 9,0)."
+},
+{
+"ticker": "KEY",
+"empresa": "KeyCorp",
+"cantidad": 130.0,
+"apertura": 17.28,
+"actual": 17.35,
+"rentab": 0.41,
+"mm30": 20.94,
+"mm30_sube": "no",
+"vs_mm30": -16.9,
+"cpm20": 8.36,
+"rsc": -1.39,
+"rsc_sector": 0.29,
+"veredicto": "Vender",
+"motivo": "Falta técnica: RSC < −0,90",
+"divergencia": "No",
+"divergencia_detalle": "Sin máximo creciente: 22,12 (6 nov) por debajo de 23,45 (21 ago)."
+},
+{
+"ticker": "FTI",
+"empresa": "TechnipFMC",
+"cantidad": 35.0,
+"apertura": 79.47,
+"actual": 57.25,
+"rentab": -27.96,
+"mm30": 68.2,
+"mm30_sube": "no",
+"vs_mm30": -17.59,
+"cpm20": -8.12,
+"rsc": -1.02,
+"rsc_sector": 0.41,
+"veredicto": "Vender",
+"motivo": "Falta técnica: RSC < −0,90. Stop superado",
+"divergencia": "No",
+"divergencia_detalle": "Sin máximo creciente: 72,36 (30 oct) por debajo de 80,70 (4 sep)."
+},
+{
+"ticker": "FCFS",
+"empresa": "FirstCash",
+"cantidad": 11.0,
+"apertura": 228.38,
+"actual": 175.34,
+"rentab": -23.22,
+"mm30": 199.22,
+"mm30_sube": "no",
+"vs_mm30": -10.29,
+"cpm20": -4.99,
+"rsc": -0.7,
+"rsc_sector": 0.29,
+"veredicto": "Vender",
+"motivo": "Stop superado: cae un 23 % desde la compra",
+"divergencia": "Sí",
+"divergencia_detalle": "Confirmada: máximo 238,93 (28 ago) sobre 232,49 (26 jun) con MACD 6,9 frente a 14,8."
+},
+{
+"ticker": "TGT",
+"empresa": "Target",
+"cantidad": 13.0,
+"apertura": 164.07,
+"actual": 158.61,
+"rentab": -3.33,
+"mm30": 157.3,
+"mm30_sube": "sí",
+"vs_mm30": 4.26,
+"cpm20": 7.12,
+"rsc": 2.49,
+"rsc_sector": 0.77,
+"veredicto": "Vigilar",
+"motivo": "El precio actual está a menos de un 1 % de la MM30: revisa tu stop",
+"divergencia": "En formación",
+"divergencia_detalle": "Máximo 180,86 (4 dic) sobre 170,75 (28 ago) con MACD 9,5 frente a 11,4. Falta confirmar el techo."
+},
+{
+"ticker": "ANET",
+"empresa": "Arista Networks",
+"cantidad": 13.0,
+"apertura": 188.55,
+"actual": 190.48,
+"rentab": 1.02,
+"mm30": 185.95,
+"mm30_sube": "sí",
+"vs_mm30": 1.9,
+"cpm20": -2.53,
+"rsc": 1.96,
+"rsc_sector": -0.32,
+"veredicto": "Vigilar",
+"motivo": "Muy pegada a la MM30 y con el sector débil",
+"divergencia": "No",
+"divergencia_detalle": "Sin máximo creciente: 212,16 (13 nov) por debajo de 217,41 (9 oct)."
+},
+{
+"ticker": "AVGO",
+"empresa": "Broadcom",
+"cantidad": 7.0,
+"apertura": 362.01,
+"actual": 355.53,
+"rentab": -1.79,
+"mm30": 347.44,
+"mm30_sube": "no",
+"vs_mm30": 0.96,
+"cpm20": -2.09,
+"rsc": 0.03,
+"rsc_sector": -0.32,
+"veredicto": "Vigilar",
+"motivo": "MM30 bajando, RSC casi en cero y sector débil",
+"divergencia": "No",
+"divergencia_detalle": "Sin máximo creciente: 369,82 (13 nov) por debajo de 380,84 (9 oct)."
+},
+{
+"ticker": "L",
+"empresa": "Loews",
+"cantidad": 26.0,
+"apertura": 96.5,
+"actual": 102.05,
+"rentab": 5.75,
+"mm30": 110.04,
+"mm30_sube": "no",
+"vs_mm30": -4.47,
+"cpm20": -0.91,
+"rsc": -0.11,
+"rsc_sector": 0.29,
+"veredicto": "Vigilar",
+"motivo": "Cotiza bajo la MM30 con RSC negativo",
+"divergencia": "No",
+"divergencia_detalle": "Sin máximo creciente: 114,52 (6 nov) por debajo de 121,01 (31 jul)."
+},
+{
+"ticker": "EXEL",
+"empresa": "Exelixis",
+"cantidad": 45.0,
+"apertura": 58.68,
+"actual": 66.4,
+"rentab": 13.16,
+"mm30": 61.77,
+"mm30_sube": "sí",
+"vs_mm30": 8.87,
+"cpm20": 11.89,
+"rsc": 3.31,
+"rsc_sector": 1.4,
+"veredicto": "Mantener",
+"motivo": "Todos los indicadores en orden",
+"divergencia": "No",
+"divergencia_detalle": "Máximos crecientes (4 sep → 6 nov) con MACD también al alza (2,8 → 4,6)."
+},
+{
+"ticker": "PANW",
+"empresa": "Palo Alto Networks",
+"cantidad": 7.0,
+"apertura": 379.18,
+"actual": 449.44,
+"rentab": 18.53,
+"mm30": 365.92,
+"mm30_sube": "sí",
+"vs_mm30": 16.8,
+"cpm20": 9.17,
+"rsc": 6.65,
+"rsc_sector": -0.32,
+"veredicto": "Mantener",
+"motivo": "Todo en orden; el RSC más alto de la cartera",
+"divergencia": "En formación",
+"divergencia_detalle": "Máximo 481,24 (semana del 11 dic) sobre 432,32 (9 oct) con MACD 32,1 frente a 43,3. Falta confirmar el techo."
+}
+],
+"cartera_etf": [
+{
+"ticker": "IBCF",
+"nombre": "iShares S&P 500 EUR Hedged",
+"cantidad": 130.0,
+"apertura": 113.07,
+"actual": 141.91,
+"rentab": 25.51,
+"sistema": "Guía de Coppock mensual",
+"coppock_nov": 21.11,
+"coppock_dic": 15.44,
+"stop8": 104.02,
+"veredicto": "Mantener",
+"motivo": "Coppock positiva (S&P 500: +23,1 en noviembre). Solo vende si cruza bajo 0; lleva dos meses bajando, no ampliar"
+},
+{
+"ticker": "PPFB",
+"nombre": "iShares Physical Gold ETC",
+"cantidad": 70.0,
+"apertura": 67.185,
+"actual": 66.31,
+"rentab": -1.3,
+"sistema": "Coppock mensual (referencia)",
+"coppock_nov": 9.03,
+"coppock_dic": 1.86,
+"stop8": 61.81,
+"veredicto": "Vigilar",
+"motivo": "Coppock a punto de cruzar bajo 0. En semanal, 4,8 % bajo la MM30 y RSC −0,81"
+}
+]
+}
+]
+}

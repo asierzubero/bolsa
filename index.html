@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe semanal Weinstein-Alfayate</title>
+<meta name="claude:search" content="Web con el informe semanal de bolsa según el método Weinstein-Alfayate: revisión de una cartera de acciones y ETF, señales de compra del S&amp;P 500, el Nasdaq 100 y grandes valores europeos, lista de vigilancia, fuerza de los sectores, Guía de Coppock de los principales índices y sistema MACD del MSCI ACWI. Un selector permite consultar los informes de semanas anteriores. Diseño tipo semanario económico, con titulares en serif, tablas y barras en rojo, verde y azul pizarra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--pan:light-dark(#e3ecf0,#18252c);--rule:light-dark(#d3dde2,#2a3a43);--ok:light-dark(#1f7a45,#5fc98b);--bad:light-dark(#c0261d,#ff7b70);--warn:light-dark(#a8620a,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:500;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.n{text-align:right;white-space:nowrap}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.p-bad{color:var(--bad)}.p-warn{color:var(--warn)}.p-ok{color:var(--ok)}.p-new{color:var(--slate)}.p-mute{color:var(--mut)}
+.tk{font-weight:600}.co{display:block;font-size:12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.tab{background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:6px 12px;letter-spacing:.01em}
+.pick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+</style>
+<header class="top"><div class="w">
+  <span class="tab">Informe semanal · Método Weinstein-Alfayate</span>
+  <label class="pick" for="sem">Semana <select id="sem" aria-label="Elegir semana"></select></label>
+</div></header>
+
+<style>
+.hero{padding:32px 0 8px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.hero .dek{font-size:18px;color:var(--mut);max-width:68ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:28px 0 8px;background:var(--pan)}
+.fig{padding:18px 20px;border-left:1px solid var(--rule)}
+.fig:first-child{border-left:0}
+.fig b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:44px;line-height:1;font-weight:600}
+.fig span{font-size:13px;color:var(--mut)}
+.fig .red{color:var(--red)}
+</style>
+<section class="w hero" id="inicio">
+  <h1 id="titular">Cargando el informe…</h1>
+  <p class="dek" id="entradilla"></p>
+  <div class="figs" id="cifras"></div>
+</section>
+
+<style>
+.sec{padding:36px 0 8px;border-top:1px solid var(--rule);margin-top:28px}
+.sec h2{font-size:clamp(24px,3vw,32px)}
+.sec .sub{color:var(--mut);font-size:14px;margin:6px 0 16px;max-width:80ch}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.seg button{font:inherit;font-size:14px;background:none;border:0;padding:0 16px;min-height:40px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grp td{background:var(--pan);font-weight:600}
+</style>
+<section class="w sec" id="cartera">
+  <h2>Cartera</h2>
+  <p class="sub">Revisión semanal según las reglas de salida del sistema: basta con que se cumpla una (salto de stop, CPM20 menor que −15, distancia a la MM30 mayor que 30 % o fuerza relativa del valor o del sector menor que −0,90). La divergencia precio–MACD es una alerta adicional, no una regla de salida.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Acción</th><th>Veredicto</th><th class="n">Cant.</th><th class="n">Apertura</th><th class="n">Actual</th><th class="n">Rentab.</th><th class="n">vs MM30</th><th class="n">CPM20</th><th class="n">RSC</th><th class="n">RSC sector</th><th>Divergencia</th><th>Motivo</th></tr></thead><tbody id="t-cart"></tbody></table></div>
+  <div class="cards" id="cart-etf" style="margin-top:16px"></div>
+</section>
+
+<section class="w sec" id="senales">
+  <h2>Señales de compra</h2>
+  <p class="sub">Valores que cumplen todas las condiciones de entrada del sistema. La compra se hace al cierre del viernes o en la apertura del lunes, con el stop un 1 % por debajo de la media ponderada de 30 semanas (MM30).</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Mercado</th><th>Señal</th><th class="n">Cierre</th><th class="n">Stop</th><th class="n">Riesgo</th><th class="n">Dist. máx.</th><th class="n">CPM5</th><th class="n">RSC</th><th class="n">RSC sector</th></tr></thead><tbody id="t-senales"></tbody></table></div>
+</section>
+
+<section class="w sec" id="vigilancia">
+  <h2>Lista de vigilancia</h2>
+  <p class="sub">Cumplen todas las condiciones menos una: pueden dar señal en las próximas semanas.</p>
+  <div class="seg" role="group" aria-label="Mercado"><button type="button" data-r="" aria-pressed="true">Todos</button><button type="button" data-r="EE. UU." aria-pressed="false">EE. UU.</button><button type="button" data-r="Europa" aria-pressed="false">Europa</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Qué le falta</th><th>Sector</th><th class="n">Dist. máx.</th><th class="n">Riesgo</th><th class="n">CPM5</th><th class="n">RSC</th></tr></thead><tbody id="t-vig"></tbody></table></div>
+</section>
+
+<section class="w sec" id="coppock">
+  <h2>Guía de Coppock de los principales índices</h2>
+  <p class="sub">Sistema mensual: compra con la Coppock bajo 0 girando al alza, o sobre 0 y subiendo; venta al cruzar por debajo de 0. El último mes es provisional hasta su cierre. Riesgo de venta: alto si el valor provisional es menor que 5, medio entre 5 y 15, bajo por encima de 15.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Índice</th><th>Estado</th><th>Señal del último mes</th><th class="n" id="m1">—</th><th class="n" id="m2">—</th><th class="n" id="m3">—</th><th>Riesgo de venta</th></tr></thead><tbody id="t-cop"></tbody></table></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--pan);padding:18px 20px}
+.card h3{font-size:22px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kv dt{font-size:12px;color:var(--mut)}.kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.card p{font-size:14px;margin:0;color:var(--mut)}
+.chart{margin-top:16px;position:relative}
+.chart svg{display:block;width:100%;height:240px}
+.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--mut)}
+</style>
+<section class="w sec" id="macd">
+  <h2>Sistema MACD semanal del MSCI ACWI</h2>
+  <p class="sub">Compra: MACD (12, 26) mayor que 0 y cierre sobre la MM30. Venta: MACD menor que 0, cierre bajo la MM30 y mínimo semanal a menos de un 2 % de ella. Stop del 8 % sobre la entrada. Se sigue en euros (IUSQ, Xetra) y en dólares (ACWI, Nasdaq).</p>
+  <div class="cards" id="macd-cards"></div>
+  <div class="chart"><svg id="macd-svg" role="img" aria-label="MACD semanal de IUSQ y ACWI en las últimas 26 semanas"></svg></div>
+</section>
+
+<style>
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.bars h3{font-size:20px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:10px;align-items:center;font-size:13px;padding:3px 0}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;bottom:0}
+.track .z{left:var(--z);width:1px;background:var(--mut)}
+.track b{position:absolute;top:1px;font-size:12px;font-weight:600;white-space:nowrap}
+</style>
+<section class="w sec" id="sectores">
+  <h2>Fuerza de los sectores</h2>
+  <p class="sub">Fuerza relativa Mansfield del ETF de cada sector frente al S&amp;P 500, en 52 semanas. En verde los que pasan el filtro de compra (mayor que 0); en rojo los que no.</p>
+  <div class="bars"><div><h3>EE. UU.</h3><div id="b-us"></div></div><div><h3>Europa</h3><div id="b-eu"></div></div></div>
+</section>
+
+<section class="w sec" id="contexto">
+  <h2>Contexto de mercado</h2>
+  <p class="sub">Cuantos más valores están cerca de máximos y sobre su MM30, más amplio es el movimiento alcista.</p>
+  <div class="scroll"><table><thead><tr><th>Universo</th><th class="n">Valores</th><th class="n">A &lt; 2 % del máximo</th><th class="n">Sobre la MM30</th><th class="n">% sobre MM30</th><th class="n">RSC positivo</th></tr></thead><tbody id="t-ctx"></tbody></table></div>
+</section>
+
+<style>
+.foot{background:var(--pan);margin-top:40px;padding:28px 0 40px;font-size:14px;color:var(--mut)}
+.foot h2{font-size:22px;color:var(--ink);margin-bottom:10px}
+.foot p{max-width:90ch}
+.arch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.arch a{color:var(--slate);border:1px solid var(--rule);padding:6px 12px;text-decoration:none;background:var(--bg)}
+.arch a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<footer class="foot" id="archivo"><div class="w">
+  <h2>Archivo de informes</h2>
+  <div class="arch" id="arch"></div>
+  <p><b>Criterios de compra (todos):</b> cierre a menos de un 2 % del máximo de 52 semanas; cierre entre un 3 % y un 9 % sobre la MM30; capital negociado de más de 40 M USD por semana (4 M EUR en Europa); CPM5 mayor que 0; CPM20 mayor que −15; fuerza relativa Mansfield del valor y de su sector mayor que 0.</p>
+  <p><b>Datos:</b> EE. UU. con datos de Finviz; Europa e índices con Yahoo Finance. La fuerza relativa de todos los valores se mide frente al S&amp;P 500, por lo que en Europa incluye el efecto divisa. Método basado en Javier Alfayate, <i>Advanced Master Trader</i>, 2.ª ed. (2016).</p>
+  <p><b>Aviso:</b> informe descriptivo, elaborado de forma automática a partir de una metodología publicada. No es asesoramiento financiero ni una recomendación de compra o venta.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=d=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(v,d=2)=>Number.isFinite(+v)?nf(d).format(+v):'—';
+const sgn=(v,d=2)=>{const x=+v;if(!Number.isFinite(x))return'—';return(x>0?'+':x<0?'−':'')+nf(d).format(Math.abs(x))};
+const col=(t,v)=>`<span class="${+v>0?'up':+v<0?'dn':''}">${t}</span>`;
+const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;
+const stock=(t,c)=>`<span class="tk">${esc(t)}</span><span class="co">${esc(c)}</span>`;
+let DATA=null,cur=null,reg='';
+
+function render(s){
+  cur=s;
+  const sen=s.senales, ctx=Object.fromEntries(s.contexto.map(r=>[r.universo,r]));
+  const nuevas=sen.filter(r=>r.senal==='Nueva').length;
+  const eu=ctx['Europa']?.pct_sobre_mm30, us=ctx['S&P 500']?.pct_sobre_mm30;
+  const riesgo=s.coppock_indices.filter(r=>r.alerta==='Alta').map(r=>r.indice);
+  const ventas=s.coppock_indices.filter(r=>r.estado==='Venta').map(r=>r.indice);
+  const lider = eu>us ? 'Europa, más fuerte que EE. UU.' : 'EE. UU., más fuerte que Europa';
+  $('#titular').textContent=`${sen.length} señales de compra esta semana; ${lider}`;
+  $('#entradilla').textContent=`Semana cerrada el ${s.fecha}. ${nuevas} señales son nuevas y ${sen.length-nuevas} continúan de la semana anterior. ${ventas.length?`La Coppock da venta en ${ventas.join(', ')}.`:'Ningún índice principal tiene la Coppock en venta'}${riesgo.length?`, aunque ${riesgo.join(', ')} está muy cerca de cruzar a negativo.`:'.'}`;
+  $('#cifras').innerHTML=[
+    [sen.length,'señales de compra',''],[nuevas,'nuevas esta semana',''],
+    [num(us,1)+' %','del S&P 500 sobre su MM30',''],[num(eu,1)+' %','de Europa sobre su MM30',''],
+    [riesgo.length+ventas.length,'índices con Coppock en venta o riesgo alto',(riesgo.length+ventas.length)?'red':''],...((s.cartera_acciones||[]).length?[[(s.cartera_acciones||[]).filter(r=>r.veredicto==='Vender').length,'ventas en la cartera','red']]:[])
+  ].map(([v,l,c])=>`<div class="fig"><b class="${c}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+  const vcl=v=>v==='Vender'?'p-bad':v==='Vigilar'?'p-warn':'p-ok';
+  const ca=s.cartera_acciones||[],ce=s.cartera_etf||[];
+  document.getElementById('cartera').hidden=!(ca.length||ce.length);
+  const ord={Vender:0,Vigilar:1,Mantener:2};
+  $('#t-cart').innerHTML=[...ca].sort((a,b)=>(ord[a.veredicto]??3)-(ord[b.veredicto]??3)).map(r=>`<tr><td>${stock(r.ticker,r.empresa)}</td><td>${pill(r.veredicto,vcl(r.veredicto))}</td><td class="n">${num(r.cantidad,0)}</td><td class="n">${num(r.apertura)}</td><td class="n">${num(r.actual)}</td><td class="n"><b>${col(sgn(r.rentab,1)+' %',r.rentab)}</b></td><td class="n">${col(sgn(r.vs_mm30,1)+' %'+(r.mm30_sube==='sí'?' ↑':' ↓'),r.vs_mm30)}</td><td class="n">${col(sgn(r.cpm20,1),r.cpm20< -15?-1:0)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td><td class="n">${col(sgn(r.rsc_sector),r.rsc_sector)}</td><td>${pill(r.divergencia==='Sí'?'Sí, bajista':r.divergencia||'No',r.divergencia==='Sí'?'p-bad':r.divergencia==='En formación'?'p-warn':'p-mute')}<span class="co">${esc(r.divergencia_detalle||'')}</span></td><td><span class="co">${esc(r.motivo)}</span></td></tr>`).join('');
+  $('#cart-etf').innerHTML=ce.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>${esc(r.nombre)}</h3><span class="co">${esc(r.ticker)} · ${esc(r.sistema)}</span></div>${pill(r.veredicto,vcl(r.veredicto))}</div><dl class="kv"><div><dt>Cantidad</dt><dd>${num(r.cantidad,0)}</dd></div><div><dt>Apertura</dt><dd>${num(r.apertura)} €</dd></div><div><dt>Actual</dt><dd>${num(r.actual)} €</dd></div><div><dt>Rentab.</dt><dd>${col(sgn(r.rentab,1)+' %',r.rentab)}</dd></div><div><dt>Coppock (último mes / provisional)</dt><dd>${col(sgn(r.coppock_nov,1),r.coppock_nov)} / ${col(sgn(r.coppock_dic,1),r.coppock_dic)}</dd></div><div><dt>Stop 8 %</dt><dd>${num(r.stop8)} €</dd></div></dl><p>${esc(r.motivo)}</p></div>`).join('');
+
+  $('#t-senales').innerHTML=sen.map(r=>`<tr><td>${stock(r.ticker,r.empresa+' · '+r.sector)}</td><td><span class="co">${esc(r.region==='Europa'?'Europa · '+r.bolsa:r.indice)}</span></td><td>${pill(r.senal,r.senal==='Nueva'?'p-new':'p-mute')}</td><td class="n">${num(r.cierre)} ${esc(r.divisa)}</td><td class="n">${num(r.stop)} ${esc(r.divisa)}</td><td class="n">${num(r.riesgo_stop,1)} %</td><td class="n">${num(r.dist_max,1)} %</td><td class="n">${col(sgn(r.cpm5,1),r.cpm5)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td><td class="n">${col(sgn(r.rsc_sector),r.rsc_sector)}</td></tr>`).join('')||'<tr><td colspan="10">Sin señales esta semana.</td></tr>';
+  vig();
+
+  const m=s.meses_coppock||['','',''];
+  ['#m1','#m2','#m3'].forEach((id,i)=>$(id).textContent=(m[i]||'')+(i===2?'*':''));
+  const al=a=>a==='Alta'?'p-bad':a==='Media'?'p-warn':'p-ok';
+  let h='';
+  for(const g of ['EE. UU.','Europa']){
+    h+=`<tr class="grp"><td colspan="7">${g}</td></tr>`;
+    h+=s.coppock_indices.filter(r=>r.region===g).map(r=>`<tr><td>${stock(r.indice,'Señal desde '+r.desde)}</td><td>${pill(r.estado,r.estado==='Venta'?'p-bad':r.estado==='Fuera'?'p-mute':'p-ok')}</td><td>${pill(r.senal_mes,r.sube_nov==='sí'?'p-new':'p-mute')}</td><td class="n">${col(sgn(r.coppock_oct,1),r.coppock_oct)}</td><td class="n"><b>${col(sgn(r.coppock_nov,1),r.coppock_nov)}</b></td><td class="n">${col(sgn(r.coppock_dic,1),r.coppock_dic)}</td><td>${pill(r.alerta,al(r.alerta))}</td></tr>`).join('');
+  }
+  $('#t-cop').innerHTML=h;
+
+  const vc=v=>v==='Vender'?'p-bad':v==='Vigilar'?'p-warn':'p-ok';
+  $('#macd-cards').innerHTML=s.macd_resumen.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>${esc(r.ticker)} · ${esc(r.divisa)}</h3><span class="co">${esc(r.nombre)} · ${esc(r.estado)}</span></div>${pill(r.veredicto,vc(r.veredicto))}</div><dl class="kv"><div><dt>MACD</dt><dd>${col(sgn(r.macd),r.macd)}</dd></div><div><dt>Semana anterior</dt><dd>${col(sgn(r.macd_prev),r.macd_prev)}</dd></div><div><dt>Cierre vs MM30</dt><dd>${col(sgn(r.vs_mm30,1)+' %',r.vs_mm30)}</dd></div><div><dt>Cierre</dt><dd>${num(r.cierre)}</dd></div><div><dt>MM30</dt><dd>${num(r.mm30)}</dd></div><div><dt>Mínimo a MM30</dt><dd>${num(r.dist_mm30,1)} %</dd></div></dl><p>${esc(r.motivo)}</p></div>`).join('');
+  drawMacd();
+
+  const bars=(rows,el)=>{rows=[...rows].sort((a,b)=>b.rsc-a.rsc);const lo=Math.min(-1,...rows.map(r=>r.rsc)),hi=Math.max(1,...rows.map(r=>r.rsc));const p=v=>(v-lo)/(hi-lo)*100;const z=p(0);
+    $(el).innerHTML=rows.map(r=>{const a=Math.min(p(r.rsc),z),w=Math.abs(p(r.rsc)-z),good=r.rsc>0;return `<div class="bar"><span>${esc(r.sector)}</span><div class="track" style="--z:${z}%" title="${esc(r.etf)}: ${sgn(r.rsc)} (semana anterior ${sgn(r.rsc_prev)})"><i class="z"></i><i style="left:${a}%;width:${Math.max(w,.4)}%;background:${good?'var(--ok)':'var(--bad)'};opacity:.7"></i><b style="${good?`left:calc(${p(r.rsc)}% + 4px)`:`right:calc(${100-p(r.rsc)}% + 4px)`}">${sgn(r.rsc)}</b></div></div>`}).join('')};
+  bars(s.sectores.filter(r=>r.region==='EE. UU.'),'#b-us');bars(s.sectores.filter(r=>r.region==='Europa'),'#b-eu');
+
+  $('#t-ctx').innerHTML=s.contexto.map(r=>`<tr><td class="tk">${esc(r.universo)}</td><td class="n">${num(r.valores,0)}</td><td class="n">${num(r.cerca_max,0)}</td><td class="n">${num(r.sobre_mm30,0)}</td><td class="n">${col(num(r.pct_sobre_mm30,1)+' %',r.pct_sobre_mm30>=50?1:-1)}</td><td class="n">${num(r.rsc_pos,0)}</td></tr>`).join('');
+
+  $('#sem').value=s.id;
+  document.querySelectorAll('#arch a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.id===s.id)));
+  document.title=`Informe semanal Weinstein-Alfayate · ${s.fecha}`;
+}
+
+function vig(){
+  if(!cur)return;
+  const fc=f=>f.startsWith('Retroceso')?'p-warn':f.startsWith('Entrada')||f.startsWith('Sector')?'p-bad':'p-new';
+  const rows=cur.vigilancia.filter(r=>!reg||r.region===reg);
+  $('#t-vig').innerHTML=rows.map(r=>`<tr><td>${stock(r.ticker,r.empresa+' · '+r.region)}</td><td>${pill(r.falta,fc(r.falta))}</td><td><span class="co">${esc(r.sector)}</span></td><td class="n">${num(r.dist_max,1)} %</td><td class="n">${num(r.riesgo_stop,1)} %</td><td class="n">${col(sgn(r.cpm5,1),r.cpm5)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td></tr>`).join('');
+}
+
+function drawMacd(){
+  const svg=$('#macd-svg');if(!cur||!svg)return;
+  const W=svg.clientWidth||600,H=240,m={t:12,r:140,b:26,l:36};
+  const rows=cur.macd_serie,tks=[...new Set(rows.map(r=>r.ticker))],wk=[...new Set(rows.map(r=>r.semana))];
+  const vals=rows.map(r=>r.macd),lo=Math.min(0,...vals)-.5,hi=Math.max(...vals)+.5;
+  const x=i=>m.l+i*(W-m.l-m.r)/Math.max(1,wk.length-1),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  const colr=['var(--slate)','var(--red)'],lab={IUSQ:'IUSQ (EUR)',ACWI:'ACWI (USD)'};
+  const mn=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let g=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)"/><text x="${m.l+4}" y="${y(0)+14}">Bajo 0 = condición de venta</text>`;
+  wk.forEach((w,i)=>{if(i===0||w.slice(5,7)!==wk[i-1].slice(5,7))g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${mn[+w.slice(5,7)-1]}</text>`});
+  const step=Math.max(1,Math.round((hi-lo)/4));for(let v=Math.ceil(lo);v<=hi;v+=step)g+=`<text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  tks.forEach((t,k)=>{const p=rows.filter(r=>r.ticker===t);g+=`<polyline fill="none" stroke="${colr[k%2]}" stroke-width="2.5" points="${p.map((r,i)=>`${x(i).toFixed(1)},${y(r.macd).toFixed(1)}`).join(' ')}"/>`;const l=p[p.length-1];g+=`<text x="${x(p.length-1)+8}" y="${y(l.macd)+4}" style="fill:${colr[k%2]};font-weight:600">${esc(lab[t]||t)} ${sgn(l.macd)}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{reg=b.dataset.r;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));vig()}));
+$('#sem').addEventListener('change',e=>{location.hash='s-'+e.target.value});
+const ro=new ResizeObserver(drawMacd);ro.observe($('#macd-svg'));
+function fromHash(){if(!DATA)return;const id=(location.hash||'').replace('#s-','');render(DATA.semanas.find(s=>s.id===id)||DATA.semanas[0])}
+window.addEventListener('hashchange',fromHash);
+
+fetch('semanas.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  $('#sem').innerHTML=d.semanas.map(s=>`<option value="${esc(s.id)}">${esc(s.fecha)}</option>`).join('');
+  $('#arch').innerHTML=d.semanas.map(s=>`<a href="#s-${esc(s.id)}" data-id="${esc(s.id)}">Semana al ${esc(s.fecha)}</a>`).join('');
+  fromHash();
+}).catch(()=>{$('#titular').textContent='No se pudo cargar el informe.'});
+}
+</script>
+</body>
+</html>
