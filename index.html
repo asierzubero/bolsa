@@ -77,13 +77,13 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline
 
 <section class="w sec" id="senales">
   <h2>Señales de compra</h2>
-  <p class="sub">Valores que cumplen todas las condiciones de entrada del sistema. La compra se hace al cierre del viernes o en la apertura del lunes, con el stop un 1 % por debajo de la media ponderada de 30 semanas (MM30).</p>
+  <p class="sub">Valores que cumplen todas las condiciones de entrada del sistema. La compra se hace al cierre del viernes o en la apertura del lunes, con el stop un 1 % por debajo de la media ponderada de 30 semanas (MM30). Debajo aparecen también, marcados en ámbar, los que cumplen todo salvo el riesgo stop (fuera del 3–9 %): todavía no son compra, porque el stop queda demasiado lejos o demasiado cerca.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Mercado</th><th>Señal</th><th class="n">Cierre</th><th class="n">Stop</th><th class="n">Riesgo</th><th class="n">Dist. máx.</th><th class="n">CPM5</th><th class="n">RSC</th><th class="n">RSC sector</th></tr></thead><tbody id="t-senales"></tbody></table></div>
 </section>
 
 <section class="w sec" id="vigilancia">
   <h2>Lista de vigilancia</h2>
-  <p class="sub">Cumplen todas las condiciones menos una: pueden dar señal en las próximas semanas.</p>
+  <p class="sub">Cumplen todas las condiciones menos una (sin contar el riesgo stop, que se muestra en la tabla de señales): pueden dar señal en las próximas semanas.</p>
   <div class="seg" role="group" aria-label="Mercado"><button type="button" data-r="" aria-pressed="true">Todos</button><button type="button" data-r="EE. UU." aria-pressed="false">EE. UU.</button><button type="button" data-r="Europa" aria-pressed="false">Europa</button></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Qué le falta</th><th>Sector</th><th class="n">Dist. máx.</th><th class="n">Riesgo</th><th class="n">CPM5</th><th class="n">RSC</th></tr></thead><tbody id="t-vig"></tbody></table></div>
 </section>
@@ -164,16 +164,16 @@ let DATA=null,cur=null,reg='';
 
 function render(s){
   cur=s;
-  const sen=s.senales, ctx=Object.fromEntries(s.contexto.map(r=>[r.universo,r]));
+  const senAll=s.senales, sen=senAll.filter(r=>r.riesgo_ok!=='no'), ext=senAll.filter(r=>r.riesgo_ok==='no'), ctx=Object.fromEntries(s.contexto.map(r=>[r.universo,r]));
   const nuevas=sen.filter(r=>r.senal==='Nueva').length;
   const eu=ctx['Europa']?.pct_sobre_mm30, us=ctx['S&P 500']?.pct_sobre_mm30;
   const riesgo=s.coppock_indices.filter(r=>r.alerta==='Alta').map(r=>r.indice);
   const ventas=s.coppock_indices.filter(r=>r.estado==='Venta').map(r=>r.indice);
   const lider = eu>us ? 'Europa, más fuerte que EE. UU.' : 'EE. UU., más fuerte que Europa';
   $('#titular').textContent=`${sen.length} señales de compra esta semana; ${lider}`;
-  $('#entradilla').textContent=`Semana cerrada el ${s.fecha}. ${nuevas} señales son nuevas y ${sen.length-nuevas} continúan de la semana anterior. ${ventas.length?`La Coppock da venta en ${ventas.join(', ')}.`:'Ningún índice principal tiene la Coppock en venta'}${riesgo.length?`, aunque ${riesgo.join(', ')} está muy cerca de cruzar a negativo.`:'.'}`;
+  $('#entradilla').textContent=`Semana cerrada el ${s.fecha}. ${nuevas} señales son nuevas y ${sen.length-nuevas} continúan de la semana anterior.${ext.length?` Otros ${ext.length} valores cumplen todo salvo el riesgo stop.`:''} ${ventas.length?`La Coppock da venta en ${ventas.join(', ')}.`:'Ningún índice principal tiene la Coppock en venta'}${riesgo.length?`, aunque ${riesgo.join(', ')} está muy cerca de cruzar a negativo.`:'.'}`;
   $('#cifras').innerHTML=[
-    [sen.length,'señales de compra',''],[nuevas,'nuevas esta semana',''],
+    [sen.length,'señales de compra',''],[nuevas,'nuevas esta semana',''],...(ext.length?[[ext.length,'cumplen todo salvo el riesgo stop','']]:[]),
     [num(us,1)+' %','del S&P 500 sobre su MM30',''],[num(eu,1)+' %','de Europa sobre su MM30',''],
     [riesgo.length+ventas.length,'índices con Coppock en venta o riesgo alto',(riesgo.length+ventas.length)?'red':''],...((s.cartera_acciones||[]).length?[[(s.cartera_acciones||[]).filter(r=>r.veredicto==='Vender').length,'ventas en la cartera','red']]:[])
   ].map(([v,l,c])=>`<div class="fig"><b class="${c}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
@@ -185,7 +185,7 @@ function render(s){
   $('#t-cart').innerHTML=[...ca].sort((a,b)=>(ord[a.veredicto]??3)-(ord[b.veredicto]??3)).map(r=>`<tr><td>${stock(r.ticker,r.empresa)}</td><td>${pill(r.veredicto,vcl(r.veredicto))}</td><td class="n">${num(r.cantidad,0)}</td><td class="n">${num(r.apertura)}</td><td class="n">${num(r.actual)}</td><td class="n"><b>${col(sgn(r.rentab,1)+' %',r.rentab)}</b></td><td class="n">${col(sgn(r.vs_mm30,1)+' %'+(r.mm30_sube==='sí'?' ↑':' ↓'),r.vs_mm30)}</td><td class="n">${col(sgn(r.cpm20,1),r.cpm20< -15?-1:0)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td><td class="n">${col(sgn(r.rsc_sector),r.rsc_sector)}</td><td>${pill(r.divergencia==='Sí'?'Sí, bajista':r.divergencia||'No',r.divergencia==='Sí'?'p-bad':r.divergencia==='En formación'?'p-warn':'p-mute')}<span class="co">${esc(r.divergencia_detalle||'')}</span></td><td><span class="co">${esc(r.motivo)}</span></td></tr>`).join('');
   $('#cart-etf').innerHTML=ce.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>${esc(r.nombre)}</h3><span class="co">${esc(r.ticker)} · ${esc(r.sistema)}</span></div>${pill(r.veredicto,vcl(r.veredicto))}</div><dl class="kv"><div><dt>Cantidad</dt><dd>${num(r.cantidad,0)}</dd></div><div><dt>Apertura</dt><dd>${num(r.apertura)} €</dd></div><div><dt>Actual</dt><dd>${num(r.actual)} €</dd></div><div><dt>Rentab.</dt><dd>${col(sgn(r.rentab,1)+' %',r.rentab)}</dd></div><div><dt>Coppock (último mes / provisional)</dt><dd>${col(sgn(r.coppock_nov,1),r.coppock_nov)} / ${col(sgn(r.coppock_dic,1),r.coppock_dic)}</dd></div><div><dt>Stop 8 %</dt><dd>${num(r.stop8)} €</dd></div></dl><p>${esc(r.motivo)}</p></div>`).join('');
 
-  $('#t-senales').innerHTML=sen.map(r=>`<tr><td>${stock(r.ticker,r.empresa+' · '+r.sector)}</td><td><span class="co">${esc(r.region==='Europa'?'Europa · '+r.bolsa:r.indice)}</span></td><td>${pill(r.senal,r.senal==='Nueva'?'p-new':'p-mute')}</td><td class="n">${num(r.cierre)} ${esc(r.divisa)}</td><td class="n">${num(r.stop)} ${esc(r.divisa)}</td><td class="n">${num(r.riesgo_stop,1)} %</td><td class="n">${num(r.dist_max,1)} %</td><td class="n">${col(sgn(r.cpm5,1),r.cpm5)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td><td class="n">${col(sgn(r.rsc_sector),r.rsc_sector)}</td></tr>`).join('')||'<tr><td colspan="10">Sin señales esta semana.</td></tr>';
+  $('#t-senales').innerHTML=senAll.map((r,i)=>(r.riesgo_ok==='no'&&(i===0||senAll[i-1].riesgo_ok!=='no')?`<tr class="grp"><td colspan="10">Cumplen todo salvo el riesgo stop (no son compra todavía)</td></tr>`:'')+`<tr><td>${stock(r.ticker,r.empresa+' · '+r.sector)}</td><td><span class="co">${esc(r.region==='Europa'?'Europa · '+r.bolsa:r.indice)}</span></td><td>${pill(r.senal,r.senal==='Nueva'?'p-new':'p-mute')}</td><td class="n">${num(r.cierre)} ${esc(r.divisa)}</td><td class="n">${num(r.stop)} ${esc(r.divisa)}</td><td class="n">${r.riesgo_ok==='no'?pill(num(r.riesgo_stop,1)+' %','p-warn'):num(r.riesgo_stop,1)+' %'}</td><td class="n">${num(r.dist_max,1)} %</td><td class="n">${col(sgn(r.cpm5,1),r.cpm5)}</td><td class="n">${col(sgn(r.rsc),r.rsc)}</td><td class="n">${col(sgn(r.rsc_sector),r.rsc_sector)}</td></tr>`).join('')||'<tr><td colspan="10">Sin señales esta semana.</td></tr>';
   vig();
 
   const m=s.meses_coppock||['','',''];
