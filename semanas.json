@@ -157,6 +157,25 @@
      "riesgo_ok": "sí"
     },
     {
+     "region": "Europa",
+     "indice": "AEX",
+     "ticker": "EXO",
+     "empresa": "Exor",
+     "sector": "Servicios financieros",
+     "bolsa": "Ámsterdam",
+     "divisa": "EUR",
+     "senal": "Continuación",
+     "cierre": 74.55,
+     "dist_max": 1.01,
+     "riesgo_stop": 4.61,
+     "stop": 70.4,
+     "cpm5": 19.9,
+     "cpm20": 6.18,
+     "rsc": 0.93,
+     "rsc_sector": 0.46,
+     "riesgo_ok": "sí"
+    },
+    {
      "region": "EE. UU.",
      "indice": "S&P 500",
      "ticker": "LYV",
@@ -363,6 +382,25 @@
      "cpm20": 0.61,
      "rsc": 2.21,
      "rsc_sector": 0.36,
+     "riesgo_ok": "no"
+    },
+    {
+     "region": "Europa",
+     "indice": "AMX",
+     "ticker": "VPK",
+     "empresa": "Vopak",
+     "sector": "Bienes y serv. industriales",
+     "bolsa": "Ámsterdam",
+     "divisa": "EUR",
+     "senal": "Continuación",
+     "cierre": 57.55,
+     "dist_max": 0,
+     "riesgo_stop": 11.28,
+     "stop": 50.55,
+     "cpm5": 11.0,
+     "cpm20": 2.67,
+     "rsc": 2.68,
+     "rsc_sector": 0.3,
      "riesgo_ok": "no"
     },
     {
@@ -629,6 +667,28 @@
     },
     {
      "region": "Europa",
+     "ticker": "ASRNL",
+     "empresa": "ASR Nederland",
+     "sector": "Seguros",
+     "falta": "Acercarse al máximo (< 2 %)",
+     "dist_max": 3.73,
+     "riesgo_stop": 5.69,
+     "cpm5": 5.7,
+     "rsc": 2.04
+    },
+    {
+     "region": "Europa",
+     "ticker": "SBMO",
+     "empresa": "SBM Offshore",
+     "sector": "Petróleo y gas",
+     "falta": "Acercarse al máximo (< 2 %)",
+     "dist_max": 3.03,
+     "riesgo_stop": 3.51,
+     "cpm5": 6.06,
+     "rsc": 1.13
+    },
+    {
+     "region": "Europa",
      "ticker": "RACE",
      "empresa": "Ferrari",
      "sector": "Automóviles",
@@ -870,11 +930,11 @@
     },
     {
      "universo": "Europa",
-     "valores": 101.0,
-     "cerca_max": 17.0,
-     "sobre_mm30": 55.0,
-     "pct_sobre_mm30": 54.5,
-     "rsc_pos": 67.0
+     "valores": 120.0,
+     "cerca_max": 21.0,
+     "sobre_mm30": 66.0,
+     "pct_sobre_mm30": 55.0,
+     "rsc_pos": 83.0
     }
    ],
    "coppock_indices": [
