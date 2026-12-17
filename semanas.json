@@ -881,408 +881,6 @@
 "comentario": "Positiva con margen, aunque bajando desde octubre."
 }
 ],
-"macd_resumen": [
-{
-"ticker": "IUSQ",
-"nombre": "iShares MSCI ACWI UCITS (Xetra)",
-"divisa": "EUR",
-"semana": "2026-12-11",
-"cierre": 105.68,
-"actual": 103.9,
-"mm30": 107.13,
-"mm30_sube": "no",
-"vs_mm30": -1.36,
-"macd": 1.089,
-"macd_prev": 1.298,
-"dist_mm30": 3.43,
-"estado": "Comprado desde el 30/06/2025 (83,39)",
-"veredicto": "Vigilar",
-"motivo": "MACD positivo (+1,09) pero cayendo desde julio, y el cierre ya está bajo la MM30. Dará venta si el MACD pasa a negativo con el precio bajo la MM30 y a menos de un 2 % de ella."
-},
-{
-"ticker": "ACWI",
-"nombre": "iShares MSCI ACWI (Nasdaq)",
-"divisa": "USD",
-"semana": "2026-12-11",
-"cierre": 146.69,
-"actual": 142.51,
-"mm30": 155.64,
-"mm30_sube": "no",
-"vs_mm30": -5.75,
-"macd": -1.135,
-"macd_prev": -0.605,
-"dist_mm30": 6.28,
-"estado": "Comprado desde el 17/01/2023 (89,67)",
-"veredicto": "Vigilar",
-"motivo": "MACD negativo desde el 17/11 y cierre un 5,8 % bajo la MM30: se cumplen dos de las tres condiciones de venta. Venderá si rebota hasta menos de un 2 % de la MM30 sin superarla."
-}
-],
-"macd_serie": [
-{
-"ticker": "IUSQ",
-"semana": "2026-06-19",
-"cierre": 105.96,
-"mm30": 98.46,
-"macd": 3.471
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-06-26",
-"cierre": 104.68,
-"mm30": 98.99,
-"macd": 3.48
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-07-03",
-"cierre": 106.26,
-"mm30": 99.6,
-"macd": 3.574
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-07-10",
-"cierre": 106.44,
-"mm30": 100.19,
-"macd": 3.621
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-07-17",
-"cierre": 104.82,
-"mm30": 100.64,
-"macd": 3.487
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-07-24",
-"cierre": 105.22,
-"mm30": 101.09,
-"macd": 3.375
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-07-31",
-"cierre": 104.44,
-"mm30": 101.46,
-"macd": 3.186
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-08-07",
-"cierre": 107.88,
-"mm30": 102.04,
-"macd": 3.276
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-08-14",
-"cierre": 108.24,
-"mm30": 102.6,
-"macd": 3.338
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-08-21",
-"cierre": 106.48,
-"mm30": 103.03,
-"macd": 3.208
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-08-28",
-"cierre": 107.96,
-"mm30": 103.53,
-"macd": 3.188
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-09-04",
-"cierre": 107.52,
-"mm30": 103.97,
-"macd": 3.101
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-09-11",
-"cierre": 106.92,
-"mm30": 104.34,
-"macd": 2.949
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-09-18",
-"cierre": 107.1,
-"mm30": 104.7,
-"macd": 2.811
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-09-25",
-"cierre": 108.72,
-"mm30": 105.14,
-"macd": 2.8
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-10-02",
-"cierre": 109.58,
-"mm30": 105.6,
-"macd": 2.828
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-10-09",
-"cierre": 110.7,
-"mm30": 106.11,
-"macd": 2.907
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-10-16",
-"cierre": 109.2,
-"mm30": 106.48,
-"macd": 2.817
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-10-23",
-"cierre": 108.5,
-"mm30": 106.77,
-"macd": 2.657
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-10-30",
-"cierre": 108.26,
-"mm30": 107.01,
-"macd": 2.483
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-11-06",
-"cierre": 106.28,
-"mm30": 107.08,
-"macd": 2.161
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-11-13",
-"cierre": 108.86,
-"mm30": 107.29,
-"macd": 2.089
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-11-20",
-"cierre": 102.04,
-"mm30": 107.05,
-"macd": 1.465
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-11-27",
-"cierre": 106.08,
-"mm30": 107.05,
-"macd": 1.282
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-12-04",
-"cierre": 108.26,
-"mm30": 107.18,
-"macd": 1.298
-},
-{
-"ticker": "IUSQ",
-"semana": "2026-12-11",
-"cierre": 105.68,
-"mm30": 107.13,
-"macd": 1.089
-},
-{
-"ticker": "ACWI",
-"semana": "2026-06-19",
-"cierre": 157.74,
-"mm30": 149.23,
-"macd": 4.615
-},
-{
-"ticker": "ACWI",
-"semana": "2026-06-26",
-"cierre": 154.28,
-"mm30": 149.71,
-"macd": 4.383
-},
-{
-"ticker": "ACWI",
-"semana": "2026-07-03",
-"cierre": 156.15,
-"mm30": 150.3,
-"macd": 4.3
-},
-{
-"ticker": "ACWI",
-"semana": "2026-07-10",
-"cierre": 157.68,
-"mm30": 150.94,
-"macd": 4.308
-},
-{
-"ticker": "ACWI",
-"semana": "2026-07-17",
-"cierre": 155.0,
-"mm30": 151.39,
-"macd": 4.051
-},
-{
-"ticker": "ACWI",
-"semana": "2026-07-24",
-"cierre": 154.3,
-"mm30": 151.75,
-"macd": 3.748
-},
-{
-"ticker": "ACWI",
-"semana": "2026-07-31",
-"cierre": 156.43,
-"mm30": 152.23,
-"macd": 3.638
-},
-{
-"ticker": "ACWI",
-"semana": "2026-08-07",
-"cierre": 161.44,
-"mm30": 153.01,
-"macd": 3.91
-},
-{
-"ticker": "ACWI",
-"semana": "2026-08-14",
-"cierre": 162.29,
-"mm30": 153.8,
-"macd": 4.146
-},
-{
-"ticker": "ACWI",
-"semana": "2026-08-21",
-"cierre": 160.81,
-"mm30": 154.46,
-"macd": 4.166
-},
-{
-"ticker": "ACWI",
-"semana": "2026-08-28",
-"cierre": 161.09,
-"mm30": 155.1,
-"macd": 4.156
-},
-{
-"ticker": "ACWI",
-"semana": "2026-09-04",
-"cierre": 161.89,
-"mm30": 155.76,
-"macd": 4.165
-},
-{
-"ticker": "ACWI",
-"semana": "2026-09-11",
-"cierre": 160.25,
-"mm30": 156.28,
-"macd": 3.994
-},
-{
-"ticker": "ACWI",
-"semana": "2026-09-18",
-"cierre": 159.29,
-"mm30": 156.71,
-"macd": 3.737
-},
-{
-"ticker": "ACWI",
-"semana": "2026-09-25",
-"cierre": 161.05,
-"mm30": 157.23,
-"macd": 3.634
-},
-{
-"ticker": "ACWI",
-"semana": "2026-10-02",
-"cierre": 160.09,
-"mm30": 157.66,
-"macd": 3.435
-},
-{
-"ticker": "ACWI",
-"semana": "2026-10-09",
-"cierre": 160.9,
-"mm30": 158.1,
-"macd": 3.305
-},
-{
-"ticker": "ACWI",
-"semana": "2026-10-16",
-"cierre": 157.74,
-"mm30": 158.28,
-"macd": 2.914
-},
-{
-"ticker": "ACWI",
-"semana": "2026-10-23",
-"cierre": 156.8,
-"mm30": 158.37,
-"macd": 2.498
-},
-{
-"ticker": "ACWI",
-"semana": "2026-10-30",
-"cierre": 156.04,
-"mm30": 158.35,
-"macd": 2.084
-},
-{
-"ticker": "ACWI",
-"semana": "2026-11-06",
-"cierre": 152.37,
-"mm30": 158.07,
-"macd": 1.443
-},
-{
-"ticker": "ACWI",
-"semana": "2026-11-13",
-"cierre": 156.1,
-"mm30": 158.01,
-"macd": 1.222
-},
-{
-"ticker": "ACWI",
-"semana": "2026-11-20",
-"cierre": 142.59,
-"mm30": 157.06,
-"macd": -0.043
-},
-{
-"ticker": "ACWI",
-"semana": "2026-11-27",
-"cierre": 150.58,
-"mm30": 156.65,
-"macd": -0.396
-},
-{
-"ticker": "ACWI",
-"semana": "2026-12-04",
-"cierre": 151.38,
-"mm30": 156.29,
-"macd": -0.605
-},
-{
-"ticker": "ACWI",
-"semana": "2026-12-11",
-"cierre": 146.69,
-"mm30": 155.64,
-"macd": -1.135
-}
-],
 "meses_coppock": [
 "oct",
 "nov",
@@ -1498,6 +1096,218 @@
 "stop8": 61.81,
 "veredicto": "Vigilar",
 "motivo": "Coppock a punto de cruzar bajo 0. En semanal, 4,8 % bajo la MM30 y RSC −0,81"
+}
+],
+"macd_indices": [
+{
+"region": "EE. UU.",
+"indice": "S&P 500",
+"estado": "Comprado",
+"desde": "03/02/2023",
+"entrada": 4136.48,
+"macd": -33.31,
+"macd_prev": -4.01,
+"vs_mm30": -5.81,
+"mm30_sube": "no",
+"dist_mm30": 6.3,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 6,3 %)."
+},
+{
+"region": "EE. UU.",
+"indice": "Nasdaq 100",
+"estado": "Comprado",
+"desde": "03/03/2023",
+"entrada": 12290.81,
+"macd": -426.8,
+"macd_prev": -326.04,
+"vs_mm30": -7.66,
+"mm30_sube": "no",
+"dist_mm30": 8.95,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 8,9 %)."
+},
+{
+"region": "EE. UU.",
+"indice": "Dow Jones",
+"estado": "Comprado",
+"desde": "27/06/2025",
+"entrada": 43819.27,
+"macd": -203.8,
+"macd_prev": -27.41,
+"vs_mm30": -5.07,
+"mm30_sube": "no",
+"dist_mm30": 5.12,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 5,1 %)."
+},
+{
+"region": "EE. UU.",
+"indice": "Nasdaq Composite",
+"estado": "Comprado",
+"desde": "24/03/2023",
+"entrada": 11823.96,
+"macd": -345.23,
+"macd_prev": -248.66,
+"vs_mm30": -7.46,
+"mm30_sube": "no",
+"dist_mm30": 8.68,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 8,7 %)."
+},
+{
+"region": "EE. UU.",
+"indice": "Russell 2000",
+"estado": "Comprado",
+"desde": "11/07/2025",
+"entrada": 2234.83,
+"macd": -34.18,
+"macd_prev": -25.26,
+"vs_mm30": -6.44,
+"mm30_sube": "no",
+"dist_mm30": 6.79,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 6,8 %)."
+},
+{
+"region": "Europa",
+"indice": "Euro Stoxx 50",
+"estado": "Comprado",
+"desde": "13/11/2020",
+"entrada": 3432.07,
+"macd": -3.97,
+"macd_prev": 5.12,
+"vs_mm30": -2.5,
+"mm30_sube": "no",
+"dist_mm30": 4.41,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 4,4 %)."
+},
+{
+"region": "Europa",
+"indice": "STOXX Europe 600",
+"estado": "Comprado",
+"desde": "02/05/2025",
+"entrada": 536.43,
+"macd": 5.14,
+"macd_prev": 5.64,
+"vs_mm30": -0.1,
+"mm30_sube": "sí",
+"dist_mm30": 1.6,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Media",
+"comentario": "Cierre bajo la MM30, pero el MACD sigue positivo y bajando. Si el MACD pasa a negativo, la venta sería inmediata."
+},
+{
+"region": "Europa",
+"indice": "DAX",
+"estado": "Comprado",
+"desde": "25/11/2022",
+"entrada": 14541.38,
+"macd": 161.78,
+"macd_prev": 201.16,
+"vs_mm30": -1.08,
+"mm30_sube": "no",
+"dist_mm30": 2.74,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Media",
+"comentario": "Cierre bajo la MM30, pero el MACD sigue positivo y bajando."
+},
+{
+"region": "Europa",
+"indice": "CAC 40",
+"estado": "Comprado",
+"desde": "16/05/2025",
+"entrada": 7886.69,
+"macd": -17.23,
+"macd_prev": -26.59,
+"vs_mm30": 0.58,
+"mm30_sube": "sí",
+"dist_mm30": 1.18,
+"senal_semana": "Mantener (MACD sube)",
+"alerta": "Media",
+"comentario": "MACD negativo, pero el precio sigue sobre la MM30."
+},
+{
+"region": "Europa",
+"indice": "IBEX 35",
+"estado": "Comprado",
+"desde": "23/12/2022",
+"entrada": 8269.1,
+"macd": 146.4,
+"macd_prev": 184.7,
+"vs_mm30": -1.95,
+"mm30_sube": "no",
+"dist_mm30": 3.14,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Media",
+"comentario": "Cierre bajo la MM30, pero el MACD sigue positivo y bajando."
+},
+{
+"region": "Europa",
+"indice": "FTSE MIB",
+"estado": "Comprado",
+"desde": "20/11/2020",
+"entrada": 21707.0,
+"macd": -75.05,
+"macd_prev": 0.9,
+"vs_mm30": -3.02,
+"mm30_sube": "no",
+"dist_mm30": 4.95,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Alta",
+"comentario": "MACD negativo y cierre bajo la MM30: venderá si rebota hasta menos de un 2 % de la media sin superarla (el mínimo está a 5,0 %)."
+},
+{
+"region": "Europa",
+"indice": "FTSE 100",
+"estado": "Comprado",
+"desde": "22/12/2023",
+"entrada": 7697.5,
+"macd": 79.76,
+"macd_prev": 79.62,
+"vs_mm30": 0.78,
+"mm30_sube": "sí",
+"dist_mm30": 0.39,
+"senal_semana": "Mantener (MACD sube)",
+"alerta": "Baja",
+"comentario": "MACD positivo y precio sobre la MM30."
+},
+{
+"region": "Europa",
+"indice": "SMI",
+"estado": "Comprado",
+"desde": "03/10/2025",
+"entrada": 12507.17,
+"macd": 322.91,
+"macd_prev": 327.17,
+"vs_mm30": 2.91,
+"mm30_sube": "sí",
+"dist_mm30": 1.81,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Baja",
+"comentario": "MACD positivo y precio sobre la MM30. El MACD baja ligeramente."
+},
+{
+"region": "Europa",
+"indice": "AEX",
+"estado": "Comprado",
+"desde": "23/05/2025",
+"entrada": 917.39,
+"macd": 13.97,
+"macd_prev": 15.91,
+"vs_mm30": -0.68,
+"mm30_sube": "sí",
+"dist_mm30": 2.36,
+"senal_semana": "Mantener (MACD baja)",
+"alerta": "Media",
+"comentario": "Cierre bajo la MM30, pero el MACD sigue positivo y bajando."
 }
 ]
 }
