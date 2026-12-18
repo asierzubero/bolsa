@@ -325,7 +325,7 @@ $('#sem').addEventListener('change',e=>{location.hash='s-'+e.target.value});
 function fromHash(){if(!DATA)return;const id=(location.hash||'').replace('#s-','');render(DATA.semanas.find(s=>s.id===id)||DATA.semanas[0])}
 window.addEventListener('hashchange',fromHash);
 
-fetch('semanas.json').then(r=>r.json()).then(d=>{
+fetch('semanas.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   DATA=d;
   $('#sem').innerHTML=d.semanas.map(s=>`<option value="${esc(s.id)}">${esc(s.fecha)}</option>`).join('');
   $('#arch').innerHTML=d.semanas.map(s=>`<a href="#s-${esc(s.id)}" data-id="${esc(s.id)}">Semana al ${esc(s.fecha)}</a>`).join('');
