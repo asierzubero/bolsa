@@ -953,19 +953,6 @@
     },
     {
      "region": "EE. UU.",
-     "indice": "Nasdaq 100",
-     "coppock_oct": 38.61,
-     "coppock_nov": 30.97,
-     "coppock_dic": 22.35,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "ene 2023",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
-    },
-    {
-     "region": "EE. UU.",
      "indice": "Dow Jones",
      "coppock_oct": 21.69,
      "coppock_nov": 18.88,
@@ -976,32 +963,6 @@
      "senal_mes": "Mantener (baja)",
      "alerta": "Media",
      "comentario": "Positiva pero bajando: vigilar en los próximos meses."
-    },
-    {
-     "region": "EE. UU.",
-     "indice": "Nasdaq Composite",
-     "coppock_oct": 33.77,
-     "coppock_nov": 26.73,
-     "coppock_dic": 18.89,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "ene 2023",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
-    },
-    {
-     "region": "EE. UU.",
-     "indice": "Russell 2000",
-     "coppock_oct": 37.2,
-     "coppock_nov": 30.91,
-     "coppock_dic": 22.47,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "ago 2025",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
     },
     {
      "region": "Europa",
@@ -1057,32 +1018,6 @@
     },
     {
      "region": "Europa",
-     "indice": "IBEX 35",
-     "coppock_oct": 40.95,
-     "coppock_nov": 36.99,
-     "coppock_dic": 30.24,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "nov 2022",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
-    },
-    {
-     "region": "Europa",
-     "indice": "FTSE MIB",
-     "coppock_oct": 34.1,
-     "coppock_nov": 30.01,
-     "coppock_dic": 24.52,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "nov 2022",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
-    },
-    {
-     "region": "Europa",
      "indice": "FTSE 100",
      "coppock_oct": 21.91,
      "coppock_nov": 19.62,
@@ -1090,32 +1025,6 @@
      "sube_nov": "no",
      "estado": "Compra vigente",
      "desde": "sep 2020",
-     "senal_mes": "Mantener (baja)",
-     "alerta": "Baja",
-     "comentario": "Positiva con margen, aunque bajando desde octubre."
-    },
-    {
-     "region": "Europa",
-     "indice": "SMI",
-     "coppock_oct": 23.39,
-     "coppock_nov": 24.23,
-     "coppock_dic": 22.79,
-     "sube_nov": "sí",
-     "estado": "Compra vigente",
-     "desde": "dic 2023",
-     "senal_mes": "Compra (sube)",
-     "alerta": "Baja",
-     "comentario": "Positiva y subiendo en noviembre: el libro permite comprar o ampliar."
-    },
-    {
-     "region": "Europa",
-     "indice": "AEX",
-     "coppock_oct": 28.04,
-     "coppock_nov": 27.54,
-     "coppock_dic": 25.49,
-     "sube_nov": "no",
-     "estado": "Compra vigente",
-     "desde": "nov 2022",
      "senal_mes": "Mantener (baja)",
      "alerta": "Baja",
      "comentario": "Positiva con margen, aunque bajando desde octubre."
