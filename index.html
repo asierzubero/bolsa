@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Informe semanal Weinstein-Alfayate</title>
-<meta name="claude:search" content="Web con el informe semanal de bolsa según el método Weinstein-Alfayate: revisión de una cartera de acciones y ETF, señales de compra del S&amp;P 500, el Nasdaq 100 y grandes valores europeos, lista de vigilancia, fuerza de los sectores, Guía de Coppock y sistema MACD semanal de los principales índices. Un selector permite consultar los informes de semanas anteriores. Diseño tipo semanario económico, con titulares en serif, tablas y barras en rojo, verde y azul pizarra.">
+<meta name="claude:search" content="Web con el informe semanal de bolsa según el método Weinstein-Alfayate: revisión de una cartera de acciones y ETF, señales de compra del S&amp;P 500, el Nasdaq 100 y grandes valores europeos, lista de vigilancia, fuerza de los sectores, Guía de Coppock de los principales índices y sistema MACD semanal de cuatro ETF (Nasdaq, S&amp;P 500, oro y bonos). Un selector permite consultar los informes de semanas anteriores. Diseño tipo semanario económico, con titulares en serif, tablas y barras en rojo, verde y azul pizarra.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -108,9 +108,9 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline
 
 
 <section class="w sec" id="macd">
-  <h2>Sistema MACD semanal de los principales índices</h2>
-  <p class="sub">Sistema semanal pensado para ETF de índices. Compra: MACD (12, 26) mayor que 0 y cierre sobre la MM30. Venta: MACD menor que 0, cierre bajo la MM30 y mínimo semanal a menos de un 2 % de ella. Stop del 8 % sobre la entrada. Riesgo de venta: alto si ya se cumplen el MACD negativo y el cierre bajo la MM30; medio si se cumple una de las dos; bajo si ninguna.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Índice</th><th>Estado</th><th>Señal de la semana</th><th class="n">MACD</th><th class="n">Sem. ant.</th><th class="n">Cierre vs MM30</th><th class="n">Mín. a MM30</th><th>Riesgo de venta</th><th>Lectura</th></tr></thead><tbody id="t-macd"></tbody></table></div>
+  <h2>Sistema MACD semanal: Nasdaq, S&amp;P 500, oro y bonos</h2>
+  <p class="sub">Regla del libro con un 25 % del capital en cada ETF en euros: Invesco EQQQ Nasdaq-100, iShares S&amp;P 500 EUR Hedged (IBCF), iShares Physical Gold (PPFB) e iShares $ Treasury Bond 20+yr EUR Hedged. EQQQ y PPFB no cubren la divisa, así que sus señales y su stop se calculan sobre QQQ y GLD en dólares. Compra: MACD (12, 26) mayor que 0 y cierre sobre la MM30. Venta: MACD menor que 0, cierre bajo la MM30 y mínimo semanal a menos de un 2 % de ella. Stop del 8 % bajo el precio de compra. Riesgo de venta (solo en los comprados): alto si ya se cumplen el MACD negativo y el cierre bajo la MM30; medio si se cumple una de las dos; bajo si ninguna. Hasta la semana del 11/12/2026 este apartado seguía 14 índices.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>ETF</th><th>Estado</th><th>Señal de la semana</th><th class="n">MACD</th><th class="n">Sem. ant.</th><th class="n">Cierre vs MM30</th><th class="n">Mín. a MM30</th><th class="n">Stop</th><th>Riesgo de venta</th><th>Lectura</th></tr></thead><tbody id="t-macd"></tbody></table></div>
 </section>
 
 <style>
@@ -199,12 +199,17 @@ function render(s){
   $('#t-cop').innerHTML=h;
 
   let hm='';
-  for(const g of ['EE. UU.','Europa']){
-    const rr=(s.macd_indices||[]).filter(r=>r.region===g); if(!rr.length) continue;
-    hm+=`<tr class="grp"><td colspan="9">${g}</td></tr>`;
-    hm+=rr.map(r=>`<tr><td>${stock(r.indice,(r.estado==='Comprado'?'Comprado desde ':'Fuera desde ')+r.desde)}</td><td>${pill(r.estado,r.estado==='Comprado'?'p-ok':r.estado==='Venta'?'p-bad':'p-mute')}</td><td>${pill(r.senal_semana,r.senal_semana.startsWith('Venta')?'p-bad':r.senal_semana.startsWith('Compra')?'p-new':'p-mute')}</td><td class="n">${col(sgn(r.macd,1),r.macd)}</td><td class="n">${col(sgn(r.macd_prev,1),r.macd_prev)}</td><td class="n">${col(sgn(r.vs_mm30,1)+' %'+(r.mm30_sube==='sí'?' ↑':' ↓'),r.vs_mm30)}</td><td class="n">${num(r.dist_mm30,1)} %</td><td>${pill(r.alerta,al(r.alerta))}</td><td><span class="co">${esc(r.comentario)}</span></td></tr>`).join('');
+  const mrow=(name,sub,r,stop,alerta)=>`<tr><td>${stock(name,sub)}</td><td>${pill(r.estado,r.estado==='Comprado'?'p-ok':r.estado==='Venta'?'p-bad':'p-mute')}</td><td>${pill(r.senal_semana,(r.senal_semana||'').startsWith('Venta')||(r.senal_semana||'').startsWith('Stop')?'p-bad':(r.senal_semana||'').startsWith('Compra')?'p-new':'p-mute')}</td><td class="n">${col(sgn(r.macd,2),r.macd)}</td><td class="n">${col(sgn(r.macd_prev,2),r.macd_prev)}</td><td class="n">${col(sgn(r.vs_mm30,1)+' %'+(r.mm30_sube==='sí'?' ↑':' ↓'),r.vs_mm30)}</td><td class="n">${num(r.dist_mm30,1)} %</td><td class="n">${esc(stop||'—')}</td><td>${alerta?pill(alerta,al(alerta)):'—'}</td><td><span class="co">${esc(r.comentario)}</span></td></tr>`;
+  if((s.macd_etf||[]).length){
+    hm=s.macd_etf.map(r=>{const comp=r.estado==='Comprado';const sub=r.nombre+' · '+num(r.cierre,2)+' €'+(r.senal_sobre&&r.senal_sobre!==r.etf?' · señal sobre '+r.senal_sobre:'')+' · '+(comp?'comprado desde ':'fuera desde ')+r.desde+(comp&&r.ganancia!==''&&r.ganancia!=null?' ('+sgn(r.ganancia,1)+' %)':'');return mrow(r.etf,sub,r,r.stop_ref,comp?r.alerta:'');}).join('');
+  } else {
+    for(const g of ['EE. UU.','Europa']){
+      const rr=(s.macd_indices||[]).filter(r=>r.region===g); if(!rr.length) continue;
+      hm+=`<tr class="grp"><td colspan="10">${g} (índices, sistema anterior)</td></tr>`;
+      hm+=rr.map(r=>mrow(r.indice,(r.estado==='Comprado'?'Comprado desde ':'Fuera desde ')+r.desde,r,'',r.alerta)).join('');
+    }
   }
-  $('#t-macd').innerHTML=hm||'<tr><td colspan="9">Sin datos del sistema MACD esta semana.</td></tr>';
+  $('#t-macd').innerHTML=hm||'<tr><td colspan="10">Sin datos del sistema MACD esta semana.</td></tr>';
 
   const bars=(rows,el)=>{rows=[...rows].sort((a,b)=>b.rsc-a.rsc);const lo=Math.min(-1,...rows.map(r=>r.rsc)),hi=Math.max(1,...rows.map(r=>r.rsc));const p=v=>(v-lo)/(hi-lo)*100;const z=p(0);
     $(el).innerHTML=rows.map(r=>{const a=Math.min(p(r.rsc),z),w=Math.abs(p(r.rsc)-z),good=r.rsc>0;return `<div class="bar"><span>${esc(r.sector)}</span><div class="track" style="--z:${z}%" title="${esc(r.etf)}: ${sgn(r.rsc)} (semana anterior ${sgn(r.rsc_prev)})"><i class="z"></i><i style="left:${a}%;width:${Math.max(w,.4)}%;background:${good?'var(--ok)':'var(--bad)'};opacity:.7"></i><b style="${good?`left:calc(${p(r.rsc)}% + 4px)`:`right:calc(${100-p(r.rsc)}% + 4px)`}">${sgn(r.rsc)}</b></div></div>`}).join('')};
