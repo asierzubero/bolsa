@@ -285,13 +285,13 @@ function render(s){
     $('#amp-estado').innerHTML=pill(A.estado.texto,nv(A.estado.nivel))+`<span class="co" style="display:inline">Datos hasta el ${esc(A.hasta.split('-').reverse().join('/'))}</span>`;
     $('#amp-com').innerHTML=(A.comentario||[]).map(p=>`<p>${esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
     $('#t-amp').innerHTML=(A.lecturas||[]).map(r=>`<tr><td class="tk">${esc(r.indicador)}</td><td class="n">${esc(r.valor)}</td><td>${pill(r.estado,nv(r.nivel))}<span class="co">${esc(r.lectura)}</span></td></tr>`).join('');
-    const F=A.fechas,n=F.length,W=760,ml=44,mr=14,pw=W-ml-mr,fmt=v=>nf(0).format(v);
+    const F=A.fechas,n=F.length,W=760,ml=44,mr=128,pw=W-ml-mr,fmt=v=>nf(0).format(v);
     const P=[{k:'adn',t:`ADn ${mk}`,h:130,lo:0,hi:100,lv:[[80,'var(--bad)','80 · fin de impulso'],[50,'var(--mut)','50'],[20,'var(--ok)','20 · inicio de impulso']]},{k:'mcc',t:'Oscilador McClellan',h:130,lv:[[50,'var(--bad)','+50 · sobrecompra'],[0,'var(--mut)','0'],[-90,'var(--ok)','−90 · sobreventa']]}];
     const X=i=>ml+pw*i/(n-1);let y0=8,g='';
     P.forEach(p=>{const ser=p.k==='mcc'?[...A.mcc,50,-90]:A[p.k];let lo=p.lo??Math.min(...ser),hi=p.hi??Math.max(...ser);if(p.lo==null){const pd=(hi-lo)*.06;lo-=pd;hi+=pd}
       p.Y=v=>y0+p.h*(1-(v-lo)/(hi-lo));
       g+=`<text x="${ml}" y="${y0+10}" class="pt">${p.t}</text>`;
-      p.lv.forEach(([v,c,t])=>{const yy=p.Y(v).toFixed(1);g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="4 3" opacity=".8"/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${v}</text>${t.length>3?`<text x="${W-mr-4}" y="${(+yy-4).toFixed(1)}" text-anchor="end">${t}</text>`:''}`});
+      p.lv.forEach(([v,c,t])=>{const yy=p.Y(v).toFixed(1);g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="4 3" opacity=".8"/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${v}</text>${t.length>3?`<text x="${W-mr+8}" y="${(+yy+4).toFixed(1)}">${t}</text>`:''}`});
       g+=`<path d="${A[p.k].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+p.Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
       const l=n-1;g+=`<circle cx="${X(l).toFixed(1)}" cy="${p.Y(A[p.k][l]).toFixed(1)}" r="4" fill="var(--slate)" stroke="var(--bg)" stroke-width="2"/>`;
       y0+=p.h+26;});
