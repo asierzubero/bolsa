@@ -279,28 +279,28 @@ function render(s){
   {const A=s.amplitud||s.amplitud_sp500,sec=$('#amplitud');
    if(!A||!(A.fechas||[]).length){sec.hidden=true;} else {
     sec.hidden=false;const mk=A.mercado||'S&P 500';
-    $('#amp-h').textContent=`Amplitud de mercado: ADn y oscilador McClellan del ${mk}`;
+    $('#amp-h').textContent=`Amplitud de mercado del ${mk}: ADn y oscilador McClellan`;
     $('#amp-sub').textContent=`Valores del ${mk} que suben y bajan cada día${A.fuente?' ('+A.fuente+')':''}. Lectura según Alfayate (Advanced Master Trader, cap. 4): impulsos con la AD normalizada (ADn) y el oscilador McClellan.`;
     const nv=x=>x==='bad'?'p-bad':x==='warn'?'p-warn':x==='ok'?'p-ok':'p-mute';
     $('#amp-estado').innerHTML=pill(A.estado.texto,nv(A.estado.nivel))+`<span class="co" style="display:inline">Datos hasta el ${esc(A.hasta.split('-').reverse().join('/'))}</span>`;
     $('#amp-com').innerHTML=(A.comentario||[]).map(p=>`<p>${esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
     $('#t-amp').innerHTML=(A.lecturas||[]).map(r=>`<tr><td class="tk">${esc(r.indicador)}</td><td class="n">${esc(r.valor)}</td><td>${pill(r.estado,nv(r.nivel))}<span class="co">${esc(r.lectura)}</span></td></tr>`).join('');
     const F=A.fechas,n=F.length,W=760,ml=44,mr=128,pw=W-ml-mr,fmt=v=>nf(0).format(v);
-    const P=[{k:'adn',t:`ADn ${mk}`,h:130,lo:0,hi:100,lv:[[80,'var(--bad)','80 · fin de impulso'],[50,'var(--mut)','50'],[20,'var(--ok)','20 · inicio de impulso']]},{k:'mcc',t:'Oscilador McClellan',h:130,lv:[[50,'var(--bad)','+50 · sobrecompra'],[0,'var(--mut)','0'],[-90,'var(--ok)','−90 · sobreventa']]}];
+    const P=[...(A.nya?[{k:'nya',t:'NYSE Composite',h:120}]:[]),{k:'adn',t:`ADn ${mk}`,h:130,lo:0,hi:100,lv:[[80,'var(--bad)','80 · fin de impulso'],[50,'var(--mut)','50'],[20,'var(--ok)','20 · inicio de impulso']]},{k:'mcc',t:'Oscilador McClellan',h:130,lv:[[50,'var(--bad)','+50 · sobrecompra'],[0,'var(--mut)','0'],[-90,'var(--ok)','−90 · sobreventa']]}];
     const X=i=>ml+pw*i/(n-1);let y0=8,g='';
     P.forEach(p=>{const ser=p.k==='mcc'?[...A.mcc,50,-90]:A[p.k];let lo=p.lo??Math.min(...ser),hi=p.hi??Math.max(...ser);if(p.lo==null){const pd=(hi-lo)*.06;lo-=pd;hi+=pd}
       p.Y=v=>y0+p.h*(1-(v-lo)/(hi-lo));
       g+=`<text x="${ml}" y="${y0+10}" class="pt">${p.t}</text>`;
-      p.lv.forEach(([v,c,t])=>{const yy=p.Y(v).toFixed(1);g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="4 3" opacity=".8"/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${v}</text>${t.length>3?`<text x="${W-mr+8}" y="${(+yy+4).toFixed(1)}">${t}</text>`:''}`});
+      (p.lv||[[Math.round((lo+(hi-lo)*.12)/100)*100,'var(--rule)',''],[Math.round(((lo+hi)/2)/100)*100,'var(--rule)',''],[Math.round((hi-(hi-lo)*.12)/100)*100,'var(--rule)','']]).forEach(([v,c,t])=>{const yy=p.Y(v).toFixed(1);g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="4 3" opacity=".8"/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${p.lv?v:fmt(v)}</text>${t.length>3?`<text x="${W-mr+8}" y="${(+yy+4).toFixed(1)}">${t}</text>`:''}`});
       g+=`<path d="${A[p.k].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+p.Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
       const l=n-1;g+=`<circle cx="${X(l).toFixed(1)}" cy="${p.Y(A[p.k][l]).toFixed(1)}" r="4" fill="var(--slate)" stroke="var(--bg)" stroke-width="2"/>`;
       y0+=p.h+26;});
     const H=y0-6;let pm='';F.forEach((f,i)=>{const m=f.slice(0,7);if(i>0&&m!==pm&&+f.slice(5,7)%2===1){g+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="8" y2="${H-16}" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${X(i).toFixed(1)}" y="${H-2}" text-anchor="middle">${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+f.slice(5,7)-1]}${f.slice(5,7)==='01'?' '+f.slice(0,4):''}</text>`}pm=m});
-    $('#amp-svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Último año de la ADn y del oscilador McClellan del ${esc(mk)}">${g}<line id="amp-x" y1="8" y2="${H-16}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="amp-hit" x="${ml}" y="0" width="${pw}" height="${H}" fill="transparent"/></svg>`;
-    const lg=$('#amp-lg'),l=n-1,base=`<span>Último dato (${F[l].split('-').reverse().join('/')}): ADn <b>${fmt(A.adn[l])}</b> · McClellan <b>${A.mcc[l]>0?'+':''}${fmt(A.mcc[l])}</b></span>`;lg.innerHTML=base;
+    $('#amp-svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Último año ${A.nya?'del NYSE Composite, ':''}de la ADn y del oscilador McClellan del ${esc(mk)}">${g}<line id="amp-x" y1="8" y2="${H-16}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="amp-hit" x="${ml}" y="0" width="${pw}" height="${H}" fill="transparent"/></svg>`;
+    const lg=$('#amp-lg'),l=n-1,base=`<span>Último dato (${F[l].split('-').reverse().join('/')}): ${A.nya?`NYSE <b>${fmt(A.nya[l])}</b> · `:''}ADn <b>${fmt(A.adn[l])}</b> · McClellan <b>${A.mcc[l]>0?'+':''}${fmt(A.mcc[l])}</b></span>`;lg.innerHTML=base;
     const hit=$('#amp-hit'),xl=$('#amp-x'),sv=hit.ownerSVGElement;
     hit.addEventListener('pointermove',e=>{const r=sv.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((x-ml)/pw*(n-1))));xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));xl.style.display='';
-      lg.innerHTML=`<span><b>${F[i].split('-').reverse().join('/')}</b></span><span>ADn ${fmt(A.adn[i])}</span><span>McClellan ${A.mcc[i]>0?'+':''}${fmt(A.mcc[i])}</span>`});
+      lg.innerHTML=`<span><b>${F[i].split('-').reverse().join('/')}</b></span>${A.nya?`<span>NYSE ${fmt(A.nya[i])}</span>`:''}<span>ADn ${fmt(A.adn[i])}</span><span>McClellan ${A.mcc[i]>0?'+':''}${fmt(A.mcc[i])}</span>`});
     hit.addEventListener('pointerleave',()=>{xl.style.display='none';lg.innerHTML=base});
    }}
 
