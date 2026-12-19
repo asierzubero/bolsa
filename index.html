@@ -156,13 +156,13 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline
 .amp details{margin-top:10px;font-size:13px;color:var(--mut)}
 </style>
 <section class="w sec amp" id="amplitud" hidden>
-  <h2>Amplitud de mercado: línea avance-descenso del S&amp;P 500</h2>
+  <h2 id="amp-h">Amplitud de mercado: ADn y oscilador McClellan del NYSE</h2>
   <p class="sub" id="amp-sub">Valores del S&amp;P 500 que suben menos los que bajan cada día, acumulado. Lectura según Alfayate (Advanced Master Trader, cap. 4): impulsos con la AD normalizada (ADn) y el oscilador McClellan.</p>
   <div class="estado" id="amp-estado"></div>
   <div class="com" id="amp-com"></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th class="n">Valor</th><th>Lectura</th></tr></thead><tbody id="t-amp"></tbody></table></div>
   <figure class="adc" id="amp-fig" style="margin-inline:0"><div class="lg" id="amp-lg"></div><div id="amp-svg"></div></figure>
-  <details><summary>Cómo se calcula</summary><p>Línea AD = suma continua de (valores que suben − valores que bajan) de los componentes actuales del S&amp;P 500, con cierres diarios de Finviz. MM150 = media de 150 sesiones de la línea AD. ADn = media exponencial de 7 días del estocástico de 21 días de la línea AD ajustada por ratio (niveles 20, 50 y 80). Oscilador McClellan = (EMA19 − EMA39) de (avances − descensos)/(avances + descensos) × 1000; sobreventa en −90 o menos, sobrecompra en +50 o más. Momento de Mercado = media de 200 sesiones de (avances − descensos). Alfayate usa el NYSE ($NYAD); aquí se usa el S&amp;P 500, que mide lo mismo con 500 valores. Al usar los componentes actuales, el pasado lleva un ligero sesgo de supervivencia.</p></details>
+  <details><summary>Cómo se calcula</summary><p>A = valores que suben y D = valores que bajan cada día en el NYSE (datos de Barchart, $ADVN y $DECN). ADn = media exponencial de 7 días del estocástico de 21 días de la suma continua de (A − D)/(A + D) × 100; niveles 20, 50 y 80. Oscilador McClellan = (EMA19 − EMA39) de (A − D)/(A + D) × 1000; sobreventa en −90 o menos, sobrecompra en +50 o más. En la lectura se usan también la línea AD (suma continua de A − D) con su MM150, la Summation (suma continua del McClellan) y el Momento de Mercado (media de 200 sesiones de A − D), comparados con el NYSE Composite.</p></details>
 </section>
 
 <section class="w sec" id="contexto">
@@ -276,33 +276,31 @@ function render(s){
     $(el).innerHTML=rows.map(r=>{const a=Math.min(p(r.rsc),z),w=Math.abs(p(r.rsc)-z),good=r.rsc>0;return `<div class="bar"><span>${esc(r.sector)}</span><div class="track" style="--z:${z}%" title="${esc(r.etf)}: ${sgn(r.rsc)} (semana anterior ${sgn(r.rsc_prev)})"><i class="z"></i><i style="left:${a}%;width:${Math.max(w,.4)}%;background:${good?'var(--ok)':'var(--bad)'};opacity:.7"></i><b style="${good?`left:calc(${p(r.rsc)}% + 4px)`:`right:calc(${100-p(r.rsc)}% + 4px)`}">${sgn(r.rsc)}</b></div></div>`}).join('')};
   bars(s.sectores.filter(r=>r.region==='EE. UU.'),'#b-us');bars(s.sectores.filter(r=>r.region==='Europa'),'#b-eu');
 
-  {const A=s.amplitud_sp500,sec=$('#amplitud');
+  {const A=s.amplitud||s.amplitud_sp500,sec=$('#amplitud');
    if(!A||!(A.fechas||[]).length){sec.hidden=true;} else {
-    sec.hidden=false;
+    sec.hidden=false;const mk=A.mercado||'S&P 500';
+    $('#amp-h').textContent=`Amplitud de mercado: ADn y oscilador McClellan del ${mk}`;
+    $('#amp-sub').textContent=`Valores del ${mk} que suben y bajan cada día${A.fuente?' ('+A.fuente+')':''}. Lectura según Alfayate (Advanced Master Trader, cap. 4): impulsos con la AD normalizada (ADn) y el oscilador McClellan.`;
     const nv=x=>x==='bad'?'p-bad':x==='warn'?'p-warn':x==='ok'?'p-ok':'p-mute';
     $('#amp-estado').innerHTML=pill(A.estado.texto,nv(A.estado.nivel))+`<span class="co" style="display:inline">Datos hasta el ${esc(A.hasta.split('-').reverse().join('/'))}</span>`;
     $('#amp-com').innerHTML=(A.comentario||[]).map(p=>`<p>${esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
     $('#t-amp').innerHTML=(A.lecturas||[]).map(r=>`<tr><td class="tk">${esc(r.indicador)}</td><td class="n">${esc(r.valor)}</td><td>${pill(r.estado,nv(r.nivel))}<span class="co">${esc(r.lectura)}</span></td></tr>`).join('');
-    const F=A.fechas,n=F.length,W=760,ml=50,mr=46,pw=W-ml-mr;
-    const P=[{k:'spy',t:'S&P 500 (SPY)',h:110},{k:'ad',t:'Línea AD y MM150',h:110},{k:'adn',t:'ADn',h:80,lo:0,hi:100,lv:[[20,'var(--ok)'],[50,'var(--mut)'],[80,'var(--bad)']]},{k:'mcc',t:'Oscilador McClellan',h:80,lv:[[50,'var(--bad)'],[0,'var(--mut)'],[-90,'var(--ok)']]}];
-    const X=i=>ml+pw*i/(n-1);let y0=6,g='';const fmt=(v,d=0)=>nf(d).format(v);
-    P.forEach(p=>{const ser=p.k==='ad'?[...A.ad,...A.mm150.filter(v=>v!=null)]:p.k==='mcc'?[...A.mcc,50,-90]:A[p.k];
-      let lo=p.lo??Math.min(...ser),hi=p.hi??Math.max(...ser);const pad=(hi-lo)*.06;if(p.lo==null){lo-=pad;hi+=pad}
-      p.Y=v=>y0+p.h*(1-(v-lo)/(hi-lo));p.y0=y0;
+    const F=A.fechas,n=F.length,W=760,ml=44,mr=14,pw=W-ml-mr,fmt=v=>nf(0).format(v);
+    const P=[{k:'adn',t:`ADn ${mk}`,h:130,lo:0,hi:100,lv:[[80,'var(--bad)','80 · fin de impulso'],[50,'var(--mut)','50'],[20,'var(--ok)','20 · inicio de impulso']]},{k:'mcc',t:'Oscilador McClellan',h:130,lv:[[50,'var(--bad)','+50 · sobrecompra'],[0,'var(--mut)','0'],[-90,'var(--ok)','−90 · sobreventa']]}];
+    const X=i=>ml+pw*i/(n-1);let y0=8,g='';
+    P.forEach(p=>{const ser=p.k==='mcc'?[...A.mcc,50,-90]:A[p.k];let lo=p.lo??Math.min(...ser),hi=p.hi??Math.max(...ser);if(p.lo==null){const pd=(hi-lo)*.06;lo-=pd;hi+=pd}
+      p.Y=v=>y0+p.h*(1-(v-lo)/(hi-lo));
       g+=`<text x="${ml}" y="${y0+10}" class="pt">${p.t}</text>`;
-      const tk=p.lv?p.lv.map(l=>l[0]):[lo+pad,(lo+hi)/2,hi-pad];
-      tk.forEach((v,j)=>{const yy=p.Y(v).toFixed(1);const c=p.lv?p.lv[j][1]:'var(--rule)';g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1" ${p.lv?'stroke-dasharray="4 3" opacity=".8"':''}/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${fmt(v,p.k==='spy'?0:0)}</text>`});
-      const path=a=>{let d='';a.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+' '+p.Y(v).toFixed(1)});return d};
-      if(p.k==='ad'){g+=`<path d="${path(A.mm150)}" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="5 3"/>`;
-        const l=n-1;g+=`<text x="${X(l)+4}" y="${(p.Y(A.ad[l])+4).toFixed(1)}">AD</text><text x="${X(l)+4}" y="${(p.Y(A.mm150[l])+(A.mm150[l]>A.ad[l]?-2:12)).toFixed(1)}">MM150</text>`}
-      g+=`<path d="${path(A[p.k])}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
-      y0+=p.h+22;});
-    const H=y0-4;let pm='';F.forEach((f,i)=>{const m=f.slice(0,7);if(i>0&&m!==pm&&+f.slice(5,7)%2===1){g+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="6" y2="${H-16}" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${X(i).toFixed(1)}" y="${H-2}" text-anchor="middle">${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+f.slice(5,7)-1]}${f.slice(5,7)==='01'?' '+f.slice(0,4):''}</text>`}pm=m});
-    $('#amp-svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Último año del S&P 500, su línea avance-descenso con la MM150, la ADn y el oscilador McClellan">${g}<line id="amp-x" y1="6" y2="${H-16}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="amp-hit" x="${ml}" y="0" width="${pw}" height="${H}" fill="transparent"/></svg>`;
-    const lg=$('#amp-lg'),base=`<span><i style="background:var(--slate)"></i>Serie</span><span><i style="background:var(--mut)"></i>MM150 de la AD</span><span>ADn: 20 compra · 80 fin de impulso</span><span>McClellan: −90 sobreventa · +50 sobrecompra</span>`;lg.innerHTML=base;
+      p.lv.forEach(([v,c,t])=>{const yy=p.Y(v).toFixed(1);g+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="4 3" opacity=".8"/><text x="${ml-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end">${v}</text>${t.length>3?`<text x="${W-mr-4}" y="${(+yy-4).toFixed(1)}" text-anchor="end">${t}</text>`:''}`});
+      g+=`<path d="${A[p.k].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+p.Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
+      const l=n-1;g+=`<circle cx="${X(l).toFixed(1)}" cy="${p.Y(A[p.k][l]).toFixed(1)}" r="4" fill="var(--slate)" stroke="var(--bg)" stroke-width="2"/>`;
+      y0+=p.h+26;});
+    const H=y0-6;let pm='';F.forEach((f,i)=>{const m=f.slice(0,7);if(i>0&&m!==pm&&+f.slice(5,7)%2===1){g+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="8" y2="${H-16}" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${X(i).toFixed(1)}" y="${H-2}" text-anchor="middle">${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+f.slice(5,7)-1]}${f.slice(5,7)==='01'?' '+f.slice(0,4):''}</text>`}pm=m});
+    $('#amp-svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Último año de la ADn y del oscilador McClellan del ${esc(mk)}">${g}<line id="amp-x" y1="8" y2="${H-16}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="amp-hit" x="${ml}" y="0" width="${pw}" height="${H}" fill="transparent"/></svg>`;
+    const lg=$('#amp-lg'),l=n-1,base=`<span>Último dato (${F[l].split('-').reverse().join('/')}): ADn <b>${fmt(A.adn[l])}</b> · McClellan <b>${A.mcc[l]>0?'+':''}${fmt(A.mcc[l])}</b></span>`;lg.innerHTML=base;
     const hit=$('#amp-hit'),xl=$('#amp-x'),sv=hit.ownerSVGElement;
     hit.addEventListener('pointermove',e=>{const r=sv.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((x-ml)/pw*(n-1))));xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));xl.style.display='';
-      lg.innerHTML=`<span><b>${F[i].split('-').reverse().join('/')}</b></span><span>SPY ${fmt(A.spy[i],1)}</span><span>AD ${fmt(A.ad[i])} (MM150 ${fmt(A.mm150[i])})</span><span>ADn ${fmt(A.adn[i])}</span><span>McClellan ${fmt(A.mcc[i])}</span>`});
+      lg.innerHTML=`<span><b>${F[i].split('-').reverse().join('/')}</b></span><span>ADn ${fmt(A.adn[i])}</span><span>McClellan ${A.mcc[i]>0?'+':''}${fmt(A.mcc[i])}</span>`});
     hit.addEventListener('pointerleave',()=>{xl.style.display='none';lg.innerHTML=base});
    }}
 
