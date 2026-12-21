@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Informe semanal Weinstein-Alfayate</title>
-<meta name="claude:search" content="Web con el informe semanal de bolsa según el método Weinstein-Alfayate: revisión de una cartera de acciones y ETF, señales de compra del S&amp;P 500, el Nasdaq 100 y grandes valores europeos, lista de vigilancia, fuerza de los sectores, Guía de Coppock de los índices amplios de bolsa y sistema MACD semanal de cuatro ETF (Nasdaq, S&amp;P 500, oro y bonos). Un selector permite consultar los informes de semanas anteriores. Diseño tipo semanario económico, con titulares en serif, tablas y barras en rojo, verde y azul pizarra.">
+<meta name="claude:search" content="Web con el informe semanal de bolsa según el método Weinstein-Alfayate: revisión de una cartera de acciones y ETF, señales de compra del S&amp;P 500, el Nasdaq 100 y grandes valores europeos, lista de vigilancia, fuerza de los sectores, Guía de Coppock de los índices amplios de bolsa y sistema MACD semanal de tres ETF (Nasdaq, S&amp;P 500 y oro) con sus gráficos. Un selector permite consultar los informes de semanas anteriores. Diseño tipo semanario económico, con titulares en serif, tablas y barras en rojo, verde y azul pizarra.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -114,17 +114,29 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--slate);outline
 .mbt .lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 .mbt svg{display:block;width:100%;height:auto}
 .mbt svg text{font:11px Inter,system-ui,sans-serif;fill:var(--mut)}
+.mgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:22px 0 6px}
+.mgr[hidden]{display:none}
+.mgr figure{margin:0;border:1px solid var(--rule);padding:12px 14px 6px}
+.mgr figcaption{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;font:600 15px "Source Serif 4",Georgia,serif}
+.mgr figcaption small{font:12px Inter,system-ui,sans-serif;color:var(--mut)}
+.mgr .lg{display:flex;flex-wrap:wrap;gap:2px 14px;font:12px Inter,system-ui,sans-serif;color:var(--mut);margin:4px 0 2px;min-height:36px;align-content:flex-start}
+.mgr .lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.mgr svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.mgr svg text{font:11px Inter,system-ui,sans-serif;fill:var(--mut)}
+.mgr .key{font:12px Inter,system-ui,sans-serif;color:var(--mut);margin:4px 0 0}
 </style>
 
 
 <section class="w sec" id="macd">
   <div class="mhead"><div>
-  <h2>Sistema MACD semanal: Nasdaq, S&amp;P 500, oro y bonos</h2>
-  <p class="sub">Regla del libro con un 25 % del capital en cada ETF en euros: Invesco EQQQ Nasdaq-100, iShares S&amp;P 500 EUR Hedged (IBCF), iShares Physical Gold (PPFB) e iShares $ Treasury Bond 20+yr EUR Hedged. EQQQ y PPFB no cubren la divisa, así que sus señales y su stop se calculan sobre QQQ y GLD en dólares. Compra: MACD (12, 26) mayor que 0 y cierre sobre la MM30. Venta: MACD menor que 0, cierre bajo la MM30 y mínimo semanal a menos de un 2 % de ella. Stop del 8 % bajo el precio de compra. Riesgo de venta (solo en los comprados): alto si ya se cumplen el MACD negativo y el cierre bajo la MM30; medio si se cumple una de las dos; bajo si ninguna. Hasta la semana del 11/12/2026 este apartado seguía 14 índices.</p>
+  <h2>Sistema MACD semanal: Nasdaq, S&amp;P 500 y oro</h2>
+  <p class="sub">Regla del libro con un tercio del capital en cada ETF en euros: Invesco EQQQ Nasdaq-100, iShares S&amp;P 500 EUR Hedged (IBCF) e iShares Physical Gold (PPFB). Desde el 21/12/2026 el sistema ya no incluye el ETF de bonos. EQQQ y PPFB no cubren la divisa, así que sus señales y su stop se calculan sobre QQQ y GLD en dólares. Compra: MACD (12, 26) mayor que 0 y cierre sobre la MM30. Venta: MACD menor que 0, cierre bajo la MM30 y mínimo semanal a menos de un 2 % de ella. Stop del 8 % bajo el precio de compra. Riesgo de venta (solo en los comprados): alto si ya se cumplen el MACD negativo y el cierre bajo la MM30; medio si se cumple una de las dos; bajo si ninguna. Hasta la semana del 11/12/2026 este apartado seguía 14 índices; hasta el 18/12/2026, incluía también los bonos.</p>
   </div>
   <figure class="mbt" id="macd-bt" hidden><figcaption>Backtest de los últimos 5 años (base 100)</figcaption><div class="lg" id="macd-bt-lg"></div><div id="macd-bt-svg"></div></figure>
   </div>
   <div class="scroll"><table class="stack"><thead><tr><th>Activo</th><th>Estado</th><th>Desde</th><th>Señal de la semana</th><th class="n">MACD</th><th class="n">Sem. ant.</th><th class="n">Cierre vs MM30</th><th class="n">Mín. a MM30</th><th class="n">Stop</th><th>Riesgo de venta</th><th>Lectura</th></tr></thead><tbody id="t-macd"></tbody></table></div>
+  <div class="mgr" id="macd-gr" hidden></div>
+  <p class="key" id="macd-gr-key" hidden style="font-size:12px;color:var(--mut);margin:4px 0 0">Gráficos de los últimos 5 años, un cierre semanal por punto. Arriba, el cierre y la MM30 (media ponderada de 30 semanas); el fondo verde marca las semanas en que el sistema estuvo comprado y la línea roja discontinua es el stop del 8 %. Triángulo verde: compra; triángulo rojo: venta; aspa: salto del stop. Abajo, el MACD (12, 26): la regla solo compra con barras verdes (MACD positivo). Precios ajustados por dividendos y expresados en el precio actual; el Nasdaq y el oro se dibujan sobre QQQ y GLD en dólares, que es donde se calculan sus señales.</p>
 </section>
 
 <style>
@@ -271,6 +283,49 @@ function render(s){
     hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((x-m.l)/(W-m.l-m.r)*(n-1))));xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));xl.style.display='';const f=bt.fechas[i].split('-').reverse().join('/');lg.innerHTML=`<span>${f}</span><span><i style="background:var(--slate)"></i>Sistema: <b>${num(bt.sistema[i],1)}</b></span><span><i style="background:var(--mut)"></i>Mantener: <b>${num(bt.mantener[i],1)}</b></span>`;});
     hit.addEventListener('pointerleave',()=>{xl.style.display='none';lg.innerHTML=base;});
    }}
+
+
+  {const G=s.macd_graf||[],box=$('#macd-gr');box.hidden=!G.length;$('#macd-gr-key').hidden=!G.length;
+   box.innerHTML=G.map((g,k)=>{const r=(s.macd_etf||[]).find(x=>x.etf===g.etf)||{};
+     return `<figure><figcaption>${esc(g.nombre)}<small>${esc(g.etf)}${g.sobre!==g.etf?' · señal sobre '+esc(g.sobre):''} · ${r.estado?pill(r.estado,r.estado==='Comprado'?'p-ok':'p-mute'):''}</small></figcaption><div class="lg" id="mg-lg${k}"></div><div id="mg-svg${k}"></div></figure>`}).join('');
+   const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+   G.forEach((g,k)=>{const n=g.f.length,W=420,ml=40,mr=8,pw=W-ml-mr,h1=190,h2=80,gap=14,t1=8,t2=t1+h1+gap,H=t2+h2+22;
+     const X=i=>ml+pw*i/(n-1),cw=pw/n;
+     const pv=[...g.c,...g.mm.filter(v=>v!=null),...g.stop.filter(v=>v!=null)];let lo=Math.min(...pv),hi=Math.max(...pv);const pd=(hi-lo)*.06;lo-=pd;hi+=pd;
+     const Y=v=>t1+h1*(1-(v-lo)/(hi-lo));
+     const mx=Math.max(...g.macd.map(Math.abs))*1.08,Ym=v=>t2+h2/2-(h2/2)*v/mx;
+     const dg=Math.abs(hi)>=100?0:Math.abs(hi)>=10?1:2,fmt=v=>num(v,dg),fu=v=>num(v,Math.abs(v)>=100?2:Math.abs(v)>=10?2:3)+(g.u?' '+g.u:'');
+     let s='';
+     // posición
+     let a=null;g.stop.forEach((v,i)=>{if(v!=null&&a==null)a=i;if((v==null||i===n-1)&&a!=null){const b=v==null?i-1:i;s+=`<rect x="${(X(a)-cw/2).toFixed(1)}" y="${t1}" width="${(X(b)-X(a)+cw).toFixed(1)}" height="${h1}" fill="var(--ok)" opacity=".09"/>`;a=null}});
+     // rejilla precio
+     const st=(hi-lo)/4,p10=Math.pow(10,Math.floor(Math.log10(st))),stp=[1,2,2.5,5,10].map(m=>m*p10).find(m=>m>=st);
+     for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){const y=Y(v).toFixed(1);s+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${ml-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`}
+     // años
+     g.f.forEach((f,i)=>{if(i>0&&f.slice(0,4)!==g.f[i-1].slice(0,4)){const x=X(i).toFixed(1);s+=`<line x1="${x}" x2="${x}" y1="${t1}" y2="${t2+h2}" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${x}" y="${H-6}" text-anchor="middle">${f.slice(0,4)}</text>`}});
+     const path=(arr,Yf)=>{let d='',on=false;arr.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+X(i).toFixed(1)+' '+Yf(v).toFixed(1);on=true});return d};
+     s+=`<path d="${path(g.stop,Y)}" fill="none" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+     s+=`<path d="${path(g.mm,Y)}" fill="none" stroke="var(--slate)" stroke-width="2"/>`;
+     s+=`<path d="${path(g.c,Y)}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
+     // MACD
+     s+=`<text x="${ml}" y="${t2-3}" style="font-weight:600;fill:var(--ink)">MACD (12, 26)</text><line x1="${ml}" x2="${W-mr}" y1="${Ym(0).toFixed(1)}" y2="${Ym(0).toFixed(1)}" stroke="var(--mut)"/>`;
+     g.macd.forEach((v,i)=>{const y0=Ym(0),y=Ym(v);s+=`<rect x="${(X(i)-cw*.4).toFixed(1)}" y="${Math.min(y,y0).toFixed(1)}" width="${(cw*.8).toFixed(2)}" height="${Math.max(Math.abs(y-y0),.5).toFixed(1)}" fill="${v>=0?'var(--ok)':'var(--bad)'}" opacity=".75"/>`});
+     // señales
+     g.ev.forEach(([i,t,p])=>{const x=X(i),y=Y(p);
+       if(t==='compra')s+=`<path d="M${x.toFixed(1)} ${(y+5).toFixed(1)}l6 10h-12z" fill="var(--ok)" stroke="var(--bg)" stroke-width="1"><title>Compra ${g.f[i].split('-').reverse().join('/')} · ${fu(p)}</title></path>`;
+       else if(t==='venta')s+=`<path d="M${x.toFixed(1)} ${(y-5).toFixed(1)}l6 -10h-12z" fill="var(--bad)" stroke="var(--bg)" stroke-width="1"><title>Venta ${g.f[i].split('-').reverse().join('/')} · ${fu(p)}</title></path>`;
+       else s+=`<path d="M${(x-5).toFixed(1)} ${(y-5).toFixed(1)}l10 10m0 -10l-10 10" stroke="var(--bad)" stroke-width="2.4"><title>Stop ${g.f[i].split('-').reverse().join('/')} · ${fu(p)}</title></path>`;});
+     const l=n-1;s+=`<circle cx="${X(l).toFixed(1)}" cy="${Y(g.c[l]).toFixed(1)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+     const lab=`${esc(g.nombre)}: ${g.stop[l]!=null?'comprado':'fuera'}; cierre ${fu(g.c[l])}, MM30 ${fu(g.mm[l])}, MACD ${sgn(g.macd[l],2)}; ${g.ev.length} señales en 5 años`;
+     $('#mg-svg'+k).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab}">${s}<line id="mg-x${k}" y1="${t1}" y2="${t2+h2}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="mg-hit${k}" x="${ml}" y="0" width="${pw}" height="${H}" fill="transparent"/></svg>`;
+     const lg=$('#mg-lg'+k);
+     const info=i=>{const e=g.ev.filter(x=>x[0]===i).map(x=>x[1]==='compra'?'<b class="up">Compra</b>':x[1]==='venta'?'<b class="dn">Venta</b>':'<b class="dn">Stop</b>').join(' + ');
+       return `<span>${g.f[i].split('-').reverse().join('/')}${e?' · '+e:''}</span><span><i style="background:var(--ink)"></i>Cierre <b>${fu(g.c[i])}</b></span><span><i style="background:var(--slate)"></i>MM30 <b>${g.mm[i]!=null?fu(g.mm[i]):'—'}</b></span><span><i style="background:${g.macd[i]>=0?'var(--ok)':'var(--bad)'}"></i>MACD <b>${sgn(g.macd[i],2)}</b></span>${g.stop[i]!=null?`<span><i style="background:var(--bad)"></i>Stop <b>${fu(g.stop[i])}</b></span>`:''}`};
+     lg.innerHTML=info(l);
+     const hit=$('#mg-hit'+k),xl=$('#mg-x'+k),svg=hit.ownerSVGElement;
+     hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(l,Math.round((x-ml)/pw*(n-1))));xl.setAttribute('x1',X(i));xl.setAttribute('x2',X(i));xl.style.display='';lg.innerHTML=info(i)});
+     hit.addEventListener('pointerleave',()=>{xl.style.display='none';lg.innerHTML=info(l)});
+   });}
 
   const bars=(rows,el)=>{rows=[...rows].sort((a,b)=>b.rsc-a.rsc);const lo=Math.min(-1,...rows.map(r=>r.rsc)),hi=Math.max(1,...rows.map(r=>r.rsc));const p=v=>(v-lo)/(hi-lo)*100;const z=p(0);
     $(el).innerHTML=rows.map(r=>{const a=Math.min(p(r.rsc),z),w=Math.abs(p(r.rsc)-z),good=r.rsc>0;return `<div class="bar"><span>${esc(r.sector)}</span><div class="track" style="--z:${z}%" title="${esc(r.etf)}: ${sgn(r.rsc)} (semana anterior ${sgn(r.rsc_prev)})"><i class="z"></i><i style="left:${a}%;width:${Math.max(w,.4)}%;background:${good?'var(--ok)':'var(--bad)'};opacity:.7"></i><b style="${good?`left:calc(${p(r.rsc)}% + 4px)`:`right:calc(${100-p(r.rsc)}% + 4px)`}">${sgn(r.rsc)}</b></div></div>`}).join('')};
